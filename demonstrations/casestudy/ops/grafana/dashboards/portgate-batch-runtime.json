@@ -1,0 +1,355 @@
+{
+  "uid": "portgate-batch-runtime",
+  "title": "PortGate - Batch & Runtime",
+  "description": "Daily batch outcome, per-stage timing and Node.js runtime health. The freshness and last-run panels are the operator-facing half of the LLD 26.4 watchdog.",
+  "tags": ["portgate", "batch", "runtime"],
+  "timezone": "Asia/Kolkata",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "editable": true,
+  "time": { "from": "now-24h", "to": "now" },
+  "panels": [
+    {
+      "type": "row",
+      "title": "Batch outcome",
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 },
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "type": "stat",
+      "title": "Data freshness",
+      "description": "system_state.freshness. STALE means the previous successful load is still serving and the customer-facing banner is visible (BRD FR-33).",
+      "datasource": { "type": "prometheus", "uid": "portgate-prometheus" },
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 1 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": { "text": "STALE", "color": "red", "index": 0 },
+                "1": { "text": "CURRENT", "color": "green", "index": 1 }
+              }
+            },
+            { "type": "special", "options": { "match": "null", "result": { "text": "NO DATA", "color": "text" } } }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"] },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "max(portgate_data_freshness)",
+          "legendFormat": "freshness"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Time since last successful run",
+      "description": "LLD 26.4 sets the watchdog cut-off at 08:00 IST against a 06:00 IST schedule. Anything beyond ~26 hours means a day was missed.",
+      "datasource": { "type": "prometheus", "uid": "portgate-prometheus" },
+      "gridPos": { "h": 6, "w": 6, "x": 6, "y": 1 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "orange", "value": 90000 },
+              { "color": "red", "value": 93600 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"] },
+        "colorMode": "background",
+        "graphMode": "none"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "time() - max(batch_last_run_timestamp_seconds{status=\"SUCCESS\"})",
+          "legendFormat": "age"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Last run duration",
+      "datasource": { "type": "prometheus", "uid": "portgate-prometheus" },
+      "gridPos": { "h": 6, "w": 6, "x": 12, "y": 1 },
+      "fieldConfig": { "defaults": { "unit": "s", "decimals": 1 }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "graphMode": "area" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(batch_run_duration_seconds_sum[1h])) / clamp_min(sum(rate(batch_run_duration_seconds_count[1h])), 0.0001)",
+          "legendFormat": "mean duration"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Failed runs (7d)",
+      "datasource": { "type": "prometheus", "uid": "portgate-prometheus" },
+      "gridPos": { "h": 6, "w": 6, "x": 18, "y": 1 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "red", "value": 1 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"] },
+        "colorMode": "value",
+        "graphMode": "area"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(batch_run_duration_seconds_count{status=\"FAILED\"}[7d]))",
+          "legendFormat": "failed"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "title": "Pipeline",
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 7 },
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "type": "timeseries",
+      "title": "Stage duration (LLD 23.1)",
+      "description": "Twelve stages, ACQUIRE through ARCHIVE. A stage that starts creeping is the earliest warning that volume has outgrown the single-transaction design.",
+      "datasource": { "type": "prometheus", "uid": "portgate-prometheus" },
+      "gridPos": { "h": 9, "w": 14, "x": 0, "y": 8 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 70,
+            "stacking": { "mode": "normal" }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": { "displayMode": "table", "placement": "right", "calcs": ["mean", "max"] },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (stage) (rate(batch_stage_duration_seconds_sum[10m])) / clamp_min(sum by (stage) (rate(batch_stage_duration_seconds_count[10m])), 0.0001)",
+          "legendFormat": "{{stage}}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Rows written by table",
+      "description": "Derived tables are DELETE-then-INSERT every run, so a flat line here across runs is expected. A sudden drop means the source feed shrank.",
+      "datasource": { "type": "prometheus", "uid": "portgate-prometheus" },
+      "gridPos": { "h": 9, "w": 10, "x": 14, "y": 8 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": { "drawStyle": "bars", "lineWidth": 1, "fillOpacity": 60 }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull"] },
+        "tooltip": { "mode": "multi" }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (table) (increase(batch_rows_written_total[1h]))",
+          "legendFormat": "{{table}}"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "title": "Node.js runtime",
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 17 },
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "type": "timeseries",
+      "title": "Event loop lag (p99)",
+      "description": "The single best indicator that synchronous work has crept onto the request path - which is exactly what LLD 20.3 forbids.",
+      "datasource": { "type": "prometheus", "uid": "portgate-prometheus" },
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 18 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "custom": { "drawStyle": "line", "lineWidth": 2, "fillOpacity": 10, "showPoints": "never" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "orange", "value": 0.05 },
+              { "color": "red", "value": 0.1 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" } },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "nodejs_eventloop_lag_p99_seconds{job=\"portgate-api\"}",
+          "legendFormat": "p99 lag"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Heap usage",
+      "datasource": { "type": "prometheus", "uid": "portgate-prometheus" },
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 18 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "custom": { "drawStyle": "line", "lineWidth": 2, "fillOpacity": 10, "showPoints": "never" }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom" },
+        "tooltip": { "mode": "multi" }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "nodejs_heap_size_used_bytes{job=\"portgate-api\"}",
+          "legendFormat": "heap used"
+        },
+        {
+          "refId": "B",
+          "expr": "nodejs_heap_size_total_bytes{job=\"portgate-api\"}",
+          "legendFormat": "heap total"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "CPU and resident memory",
+      "datasource": { "type": "prometheus", "uid": "portgate-prometheus" },
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 18 },
+      "fieldConfig": {
+        "defaults": {
+          "custom": { "drawStyle": "line", "lineWidth": 2, "fillOpacity": 10, "showPoints": "never" }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "resident memory" },
+            "properties": [{ "id": "unit", "value": "bytes" }]
+          },
+          {
+            "matcher": { "id": "byName", "options": "cpu" },
+            "properties": [{ "id": "unit", "value": "percentunit" }]
+          }
+        ]
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom" },
+        "tooltip": { "mode": "multi" }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(process_cpu_seconds_total{job=\"portgate-api\"}[5m])",
+          "legendFormat": "cpu"
+        },
+        {
+          "refId": "B",
+          "expr": "process_resident_memory_bytes{job=\"portgate-api\"}",
+          "legendFormat": "resident memory"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Open file descriptors and active handles",
+      "datasource": { "type": "prometheus", "uid": "portgate-prometheus" },
+      "gridPos": { "h": 7, "w": 12, "x": 0, "y": 26 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": { "drawStyle": "line", "lineWidth": 2, "fillOpacity": 10, "showPoints": "never" }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom" },
+        "tooltip": { "mode": "multi" }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "nodejs_active_handles_total{job=\"portgate-api\"}",
+          "legendFormat": "active handles"
+        },
+        {
+          "refId": "B",
+          "expr": "nodejs_active_requests_total{job=\"portgate-api\"}",
+          "legendFormat": "active requests"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Service uptime",
+      "description": "A sawtooth here means the container is restarting - check the shutdown path before assuming a crash loop.",
+      "datasource": { "type": "prometheus", "uid": "portgate-prometheus" },
+      "gridPos": { "h": 7, "w": 12, "x": 12, "y": 26 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "custom": { "drawStyle": "line", "lineWidth": 2, "fillOpacity": 10, "showPoints": "never" }
+        },
+        "overrides": []
+      },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" } },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "time() - process_start_time_seconds{job=\"portgate-api\"}",
+          "legendFormat": "uptime"
+        }
+      ]
+    }
+  ]
+}

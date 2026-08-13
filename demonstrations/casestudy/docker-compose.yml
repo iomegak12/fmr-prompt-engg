@@ -1,0 +1,296 @@
+# =============================================================================
+# PortGate R1 — local and UAT stack
+#
+# No `version:` key: it has been ignored by Compose since v2 and only invites
+# a false sense of pinning.
+#
+# Service startup order is a correctness requirement, not a convenience:
+#   postgres (healthy) -> migrate (completed) -> backend / batch
+# The application must never start against an unmigrated schema, and HLD 13.4
+# forbids auto-migrating at container startup because both the application and
+# batch images carry the scripts and would race.
+#
+# Usage:
+#   docker compose up -d                     bring up the platform
+#   docker compose run --rm batch            one daily batch run (LLD 26.3)
+#   docker compose --profile scheduler up -d run the batch on its own cron
+# =============================================================================
+
+name: portgate
+
+x-common-env: &common-env
+  TZ: ${TZ:-Asia/Kolkata}
+  SERVICE_ENV: ${SERVICE_ENV:-development}
+  SERVICE_VERSION: ${SERVICE_VERSION:-1.0.0}
+  SERVICE_OWNER: ${SERVICE_OWNER:-PortGate Delivery Team}
+  SERVICE_SUPPORT_EMAIL: ${SERVICE_SUPPORT_EMAIL:-portgate-ops@example.internal}
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+  # JSON to stdout inside a container. pino-pretty is a dev dependency and is
+  # not present in the runtime image.
+  LOG_PRETTY: "false"
+  DATABASE_URL: postgres://${POSTGRES_USER:-portgate}:${POSTGRES_PASSWORD:-portgate}@postgres:5432/${POSTGRES_DB:-portgate}
+  OTEL_ENABLED: "true"
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+  SMTP_HOST: mailpit
+  SMTP_PORT: "1025"
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  # ---------------------------------------------------------------------------
+  # Data
+  # ---------------------------------------------------------------------------
+  postgres:
+    image: postgres:16-alpine
+    container_name: portgate-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-portgate}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-portgate}
+      POSTGRES_DB: ${POSTGRES_DB:-portgate}
+      TZ: ${TZ:-Asia/Kolkata}
+      # Deterministic collation. Without it the host locale leaks into index
+      # ordering, and a security name sorts differently on two machines.
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # Scoped to user AND database: the default `pg_isready` reports ready
+      # during initdb, before the application database exists.
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-portgate} -d ${POSTGRES_DB:-portgate}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    networks: [portgate-net]
+    logging: *default-logging
+
+  # ---------------------------------------------------------------------------
+  # Schema migration — closes HLD OI-01.
+  # Same image as the application, different command. One-shot: it runs to
+  # completion and exits, and everything else waits for that exit.
+  # ---------------------------------------------------------------------------
+  migrate:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: portgate/backend:${IMAGE_TAG:-local}
+    container_name: portgate-migrate
+    command: ["node", "src/entrypoints/migrate.js", "up"]
+    environment:
+      <<: *common-env
+      SERVICE_NAME: portgate-migrate
+      SERVICE_DESCRIPTION: PortGate schema migration runner
+      SESSION_SECRET: ${SESSION_SECRET:-local-dev-only-not-a-real-secret-0123456789abcdef}
+      OTEL_ENABLED: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+    networks: [portgate-net]
+    logging: *default-logging
+
+  # ---------------------------------------------------------------------------
+  # Serving API
+  # ---------------------------------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: portgate/backend:${IMAGE_TAG:-local}
+    container_name: portgate-backend
+    restart: unless-stopped
+    command: ["node", "main.js"]
+    environment:
+      <<: *common-env
+      SERVICE_NAME: portgate-api
+      SERVICE_DESCRIPTION: PortGate Customer Portfolio Holdings Dashboard - Serving API
+      SERVICE_PORT: "8787"
+      SESSION_SECRET: ${SESSION_SECRET:-local-dev-only-not-a-real-secret-0123456789abcdef}
+      # Plain HTTP inside the Compose network; NGINX terminates TLS in UAT.
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false}
+      VALIDATE_REQUESTS: "true"
+      VALIDATE_RESPONSES: ${VALIDATE_RESPONSES:-true}
+    ports:
+      - "${BACKEND_PORT:-8787}:8787"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    networks: [portgate-net]
+    logging: *default-logging
+
+  # ---------------------------------------------------------------------------
+  # Batch runner.
+  #
+  # Profile-gated, so `docker compose up` never starts it. The default mode is a
+  # one-shot invocation owned by the host scheduler (LLD 26.3):
+  #     docker compose run --rm batch
+  # The `scheduler` profile opts into in-container cron at 06:00 IST instead.
+  # ---------------------------------------------------------------------------
+  batch:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: portgate/backend:${IMAGE_TAG:-local}
+    container_name: portgate-batch
+    profiles: [batch]
+    command: ["node", "src/entrypoints/batch.js"]
+    environment:
+      <<: *common-env
+      SERVICE_NAME: portgate-batch
+      SERVICE_DESCRIPTION: PortGate daily batch runner
+      SESSION_SECRET: ${SESSION_SECRET:-local-dev-only-not-a-real-secret-0123456789abcdef}
+      INBOUND_DIR: /app/data/inbound
+      ARCHIVE_DIR: /app/data/archive
+      REJECT_DIR: /app/data/reject
+      SCHEDULER_ENABLED: "false"
+    volumes:
+      - ./data/inbound:/app/data/inbound
+      - ./data/archive:/app/data/archive
+      - ./data/reject:/app/data/reject
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    restart: "no"
+    networks: [portgate-net]
+    logging: *default-logging
+
+  batch-scheduler:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: portgate/backend:${IMAGE_TAG:-local}
+    container_name: portgate-batch-scheduler
+    profiles: [scheduler]
+    restart: unless-stopped
+    command: ["node", "src/entrypoints/batch.js"]
+    environment:
+      <<: *common-env
+      SERVICE_NAME: portgate-batch-scheduler
+      SERVICE_DESCRIPTION: PortGate batch runner with in-container cron
+      SESSION_SECRET: ${SESSION_SECRET:-local-dev-only-not-a-real-secret-0123456789abcdef}
+      INBOUND_DIR: /app/data/inbound
+      ARCHIVE_DIR: /app/data/archive
+      REJECT_DIR: /app/data/reject
+      SCHEDULER_ENABLED: "true"
+      BATCH_CRON: ${BATCH_CRON:-0 6 * * *}
+    volumes:
+      - ./data/inbound:/app/data/inbound
+      - ./data/archive:/app/data/archive
+      - ./data/reject:/app/data/reject
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    networks: [portgate-net]
+    logging: *default-logging
+
+  # ---------------------------------------------------------------------------
+  # Platform services
+  # ---------------------------------------------------------------------------
+  mailpit:
+    image: axllent/mailpit:v1.27
+    container_name: portgate-mailpit
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Asia/Kolkata}
+      MP_MAX_MESSAGES: "500"
+      MP_DATABASE: /data/mailpit.db
+      MP_SMTP_AUTH_ACCEPT_ANY: "true"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "true"
+    ports:
+      - "${MAILPIT_SMTP_PORT:-1025}:1025"
+      - "${MAILPIT_UI_PORT:-8025}:8025"
+    volumes:
+      - mailpit-data:/data
+    networks: [portgate-net]
+    logging: *default-logging
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.158.0
+    container_name: portgate-otel-collector
+    restart: unless-stopped
+    command: ["--config=/etc/otelcol/config.yaml"]
+    environment:
+      TZ: ${TZ:-Asia/Kolkata}
+    volumes:
+      - ./ops/otel-collector/config.yaml:/etc/otelcol/config.yaml:ro
+    ports:
+      - "${OTLP_HTTP_PORT:-4318}:4318"
+      - "${OTLP_GRPC_PORT:-4317}:4317"
+    networks: [portgate-net]
+    logging: *default-logging
+
+  prometheus:
+    image: prom/prometheus:v3.13.2
+    container_name: portgate-prometheus
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=15d
+      - --web.enable-lifecycle
+    environment:
+      TZ: ${TZ:-Asia/Kolkata}
+    ports:
+      - "${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./ops/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./ops/prometheus/rules:/etc/prometheus/rules:ro
+      - prometheus-data:/prometheus
+    depends_on:
+      - backend
+    networks: [portgate-net]
+    logging: *default-logging
+
+  grafana:
+    image: grafana/grafana:13.1.3
+    container_name: portgate-grafana
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Asia/Kolkata}
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
+      # Local convenience only. A UAT box must set GF_AUTH_ANONYMOUS_ENABLED
+      # to false — an anonymous editor can rewrite an alert rule.
+      GF_AUTH_ANONYMOUS_ENABLED: ${GRAFANA_ANONYMOUS:-true}
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_USERS_DEFAULT_THEME: light
+      GF_DASHBOARDS_MIN_REFRESH_INTERVAL: 5s
+      GF_FEATURE_TOGGLES_ENABLE: publicDashboards
+    ports:
+      - "${GRAFANA_PORT:-3000}:3000"
+    volumes:
+      - ./ops/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./ops/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    networks: [portgate-net]
+    logging: *default-logging
+
+networks:
+  portgate-net:
+    driver: bridge
+    name: portgate-net
+
+volumes:
+  pgdata:
+    name: portgate-pgdata
+  prometheus-data:
+    name: portgate-prometheus-data
+  grafana-data:
+    name: portgate-grafana-data
+  mailpit-data:
+    name: portgate-mailpit-data

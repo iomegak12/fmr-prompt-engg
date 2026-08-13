@@ -1,0 +1,1173 @@
+openapi: 3.1.0
+
+info:
+  title: PortGate Customer Portfolio Holdings API
+  version: 1.0.0
+  summary: Read-only Book-of-Record API serving holdings, FIFO lots, valuation and freshness state.
+  description: |
+    Release 1 (MVP / Pilot) contract for the PortGate Customer Portfolio Holdings Dashboard.
+
+    ## Design principles
+
+    * **Read-only.** No state-mutating endpoint is exposed to the customer channel other than
+      session establishment and termination (HLD 9.3, BRD NFR-11).
+    * **Compute-on-write.** Every displayed figure is pre-computed by the daily batch and served
+      as stored data. No calculation happens on the request path (HLD ADR-04).
+    * **Source-agnostic.** The contract exposes holdings, lots, valuations and freshness state.
+      It reveals nothing about files, ingestion or batch scheduling, so a production broking
+      back-office can replace the file feed with no downstream change (BRD DR-02, HLD 7.2).
+    * **Freshness is first-class.** Every successful response carries `meta.asOfDate` and
+      `meta.freshness`. A client cannot consume data without having seen its freshness state.
+      This makes BRD FR-35 a property of the contract rather than a UI behaviour (HLD 8.4).
+    * **Money as strings.** All monetary, percentage and quantity values are JSON strings
+      pre-rounded server-side to a declared scale. The server is the single rounding authority,
+      so API responses and CSV exports cannot drift (BRD FR-29).
+
+    ## Endpoint families
+
+    | Family | Purpose |
+    |---|---|
+    | `/auth/*` | Session establishment and termination (BFF module) |
+    | `/dashboard` | BFF aggregate for first paint, one round trip (HLD ADR-02) |
+    | `/portfolio/*`, `/holdings/*`, `/allocations/*`, `/movers`, `/snapshots` | Generic Book-of-Record resources, client-agnostic |
+    | `/exports/*` | CSV assembly (BFF module) |
+
+    ## Release-scoped constraints
+
+    Authentication is username and password only (BRD NFR-07) and no field is masked
+    (BRD NFR-09). Both are acceptable **only** because R1 operates exclusively on synthetic
+    data. See BRD Section 15, gates GATE-01 and GATE-02.
+  contact:
+    name: PortGate Delivery Team
+  license:
+    name: Proprietary - internal use only
+    identifier: LicenseRef-PortGate-Proprietary
+
+servers:
+  - url: https://{host}/api/v1
+    description: On-premise India data centre
+    variables:
+      host:
+        default: portgate-uat.internal
+        description: Dev or UAT host
+
+tags:
+  - name: Authentication
+    description: Session establishment and termination. Owned by the BFF module.
+  - name: Dashboard
+    description: BFF aggregate serving the entire dashboard first paint in one round trip.
+  - name: Holdings
+    description: Generic Book-of-Record holdings and FIFO lot resources.
+  - name: Analytics
+    description: Pre-computed allocations, movers and valuation snapshots.
+  - name: Export
+    description: CSV export assembly.
+
+security:
+  - sessionCookie: []
+
+paths:
+
+  /auth/login:
+    post:
+      tags: [Authentication]
+      operationId: login
+      summary: Authenticate with username and password
+      description: |
+        Establishes a server-side session and issues an `HttpOnly; Secure; SameSite=Strict`
+        session cookie. The session has a sliding 5-minute idle expiry (BRD NFR-08).
+
+        Traces to BRD NFR-07 and business process flow 9.2. Login and logout events are the
+        only audited actions in R1 (BRD NFR-13).
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Authenticated. Session cookie issued.
+          headers:
+            Set-Cookie:
+              description: Session cookie - HttpOnly, Secure, SameSite=Strict.
+              schema:
+                type: string
+                examples: ['portgate.sid=s%3Aabc123; Path=/; HttpOnly; Secure; SameSite=Strict']
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          description: Invalid username or password.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              examples:
+                invalidCredentials:
+                  value:
+                    type: https://portgate.internal/problems/invalid-credentials
+                    title: Invalid credentials
+                    status: 401
+                    detail: The username or password supplied is not valid.
+                    instance: /api/v1/auth/login
+                    errorCode: PG-AUTH-401-01
+                    traceId: 6f1c2a8e-9b3d-4f10-9a77-2c4e8f0b1d33
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /auth/logout:
+    post:
+      tags: [Authentication]
+      operationId: logout
+      summary: Terminate the current session
+      description: |
+        Destroys the server-side session and clears the session cookie. Repeated calls within
+        the same session are idempotent. A request carrying no valid session cookie returns
+        `401`, since the global security requirement applies to this operation.
+
+        Logout is one of only two audited events in R1 (BRD NFR-13).
+      responses:
+        '204':
+          description: Session terminated. No content.
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /auth/session:
+    get:
+      tags: [Authentication]
+      operationId: getSession
+      summary: Return the current session, if any
+      description: |
+        Called by the SPA on boot to determine whether an existing session is still valid,
+        avoiding a flash of the login screen on refresh. Does **not** extend the idle timer.
+      responses:
+        '200':
+          description: An active session exists.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /dashboard:
+    get:
+      tags: [Dashboard]
+      operationId: getDashboard
+      summary: Complete dashboard payload in a single round trip
+      description: |
+        BFF aggregate assembling every region of the dashboard first paint: summary band,
+        asset-class-grouped holdings, asset and sector allocation, top and bottom movers, and
+        the portfolio value trend.
+
+        Exists to keep the render within the 2-second P95 target (BRD NFR-01) without six
+        parallel round trips. The generic resources beneath it remain available and unchanged
+        for a Phase 2 native mobile client (BRD RSK-07, DR-02).
+
+        Traces to BRD FR-01 to FR-05, FR-07 to FR-12, FR-22 to FR-27, FR-33.
+      parameters:
+        - $ref: '#/components/parameters/TrendFrom'
+        - $ref: '#/components/parameters/TrendTo'
+      responses:
+        '200':
+          description: Dashboard payload.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DashboardResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/NoDataLoaded'
+
+  /portfolio/summary:
+    get:
+      tags: [Holdings]
+      operationId: getPortfolioSummary
+      summary: Portfolio summary band figures
+      description: |
+        Total current value, total invested cost and total absolute unrealised gain or loss.
+
+        Holdings for which no previous-close price is available are excluded from **all three**
+        totals and from portfolio weight, and are reported via `excludedHoldingCount`. Excluding
+        value while retaining cost would understate total unrealised P&L by exactly that
+        holding's invested cost.
+
+        Traces to BRD FR-01 to FR-04, BR-09, BR-10, BR-12.
+      responses:
+        '200':
+          description: Summary figures.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PortfolioSummaryResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/NoDataLoaded'
+
+  /holdings:
+    get:
+      tags: [Holdings]
+      operationId: listHoldings
+      summary: All holdings, grouped by asset class
+      description: |
+        Returns the complete holdings set, not paginated. BRD NFR-06 caps a portfolio at 200
+        holdings, so the full set is bounded and small. Returning it whole lets the client
+        perform asset-class grouping (FR-07) and free-text search (FR-19, FR-20) with no
+        further round trips.
+
+        Grouping is fixed to Equity and ETF in R1 and is not client-configurable (FR-08).
+
+        Traces to BRD FR-07 to FR-12.
+      responses:
+        '200':
+          description: Grouped holdings.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HoldingsResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/NoDataLoaded'
+
+  /holdings/{isin}:
+    get:
+      tags: [Holdings]
+      operationId: getHoldingDetail
+      summary: Full detail for one security, including FIFO lot breakdown
+      description: |
+        Serves the security detail modal: full security attributes, valuation figures, and the
+        lot-wise FIFO breakdown.
+
+        Where the previous-close price is unavailable, `priceAvailable` is `false` and
+        `currentPrice`, `currentValue`, `unrealisedPnlAmount`, `unrealisedPnlPercent` and
+        `portfolioWeightPercent` are `null`. Quantity, invested cost, average cost and the lot
+        breakdown remain populated (BRD BR-12).
+
+        Traces to BRD FR-13 to FR-16, BR-02, BR-03, BR-04, BR-11, BR-12.
+      parameters:
+        - $ref: '#/components/parameters/Isin'
+      responses:
+        '200':
+          description: Holding detail with FIFO lots.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HoldingDetailResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '404':
+          description: No holding with this ISIN exists in the authenticated customer's portfolio.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              examples:
+                notHeld:
+                  value:
+                    type: https://portgate.internal/problems/holding-not-found
+                    title: Holding not found
+                    status: 404
+                    detail: ISIN INE999Z01011 is not held in this portfolio.
+                    instance: /api/v1/holdings/INE999Z01011
+                    errorCode: PG-RES-404-01
+                    traceId: 2b7d5f01-33ac-4e6b-8f21-90d4a7c6e112
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/NoDataLoaded'
+
+  /allocations/asset-class:
+    get:
+      tags: [Analytics]
+      operationId: getAssetClassAllocation
+      summary: Portfolio split by asset class, by current value
+      description: Pre-computed by the daily batch. Traces to BRD FR-22.
+      responses:
+        '200':
+          description: Asset class allocation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllocationResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/NoDataLoaded'
+
+  /allocations/sector:
+    get:
+      tags: [Analytics]
+      operationId: getSectorAllocation
+      summary: Portfolio split by sector, by current value
+      description: |
+        Sector is sourced from the static security master. Securities with no sector
+        classification are grouped under `Unclassified` rather than omitted (BRD FR-27).
+
+        Traces to BRD FR-23, FR-27, DR-06 to DR-09.
+      responses:
+        '200':
+          description: Sector allocation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllocationResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/NoDataLoaded'
+
+  /movers:
+    get:
+      tags: [Analytics]
+      operationId: getMovers
+      summary: Top 5 gainers and bottom 5 losers by unrealised P&L percent
+      description: |
+        Ranked by unrealised P&L percent, **not** by day's change, which is not available under
+        previous-close valuation (BRD BR-16).
+
+        Selection rules, of which the last three close gaps the BRD did not specify:
+
+        * Fewer than five qualifying holdings - all qualifying holdings are returned (BR-17).
+        * Fewer than ten holdings in total - the same holding may legitimately appear in both
+          lists. This is the literal reading of BR-14 and BR-15.
+        * Holdings with zero invested cost are excluded from both lists and recorded in the data
+          quality log. Unrealised P&L percent is undefined at zero cost.
+        * Holdings with no available price are excluded from both lists, consistent with their
+          exclusion from summary totals (BR-12).
+        * Ties on unrealised P&L percent are broken by absolute unrealised P&L descending, then
+          by ISIN ascending, giving a total ordering that is stable across requests.
+
+        Traces to BRD FR-25, BR-14 to BR-17.
+      responses:
+        '200':
+          description: Movers panel.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MoversResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/NoDataLoaded'
+
+  /snapshots:
+    get:
+      tags: [Analytics]
+      operationId: listSnapshots
+      summary: Daily portfolio valuation snapshots for the trend chart
+      description: |
+        One record per As-Of date. Defaults to the most recent 90 days. The snapshot store is
+        the only table that grows without bound (HLD 6.2), so a default window is applied rather
+        than returning the full history.
+
+        At go-live this returns a single point and the client must render an insufficient-data
+        state (BRD FR-26, RSK-03). `sufficientForTrend` is `false` until at least 30 snapshots
+        fall inside the requested window.
+
+        Traces to BRD FR-24, FR-26, DR-19.
+      parameters:
+        - $ref: '#/components/parameters/TrendFrom'
+        - $ref: '#/components/parameters/TrendTo'
+      responses:
+        '200':
+          description: Snapshot series.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SnapshotsResponse'
+        '400':
+          description: Invalid or inverted date range.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              examples:
+                invertedRange:
+                  value:
+                    type: https://portgate.internal/problems/invalid-date-range
+                    title: Invalid date range
+                    status: 400
+                    detail: Parameter 'from' must not be later than 'to'.
+                    instance: /api/v1/snapshots
+                    errorCode: PG-VAL-400-02
+                    traceId: 91f0b3d2-7a15-4c88-b0e3-5d2a6c9f4471
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/NoDataLoaded'
+
+  /exports/holdings.csv:
+    get:
+      tags: [Export]
+      operationId: exportHoldingsCsv
+      summary: Export holdings to CSV with the full detail set
+      description: |
+        Assembled by the BFF module. The export carries **every field available in the security
+        detail modal**, not merely the visible grid columns (BRD FR-29), and the As-Of date
+        appears both in the file content and in the filename (BRD FR-30).
+
+        Values are the same pre-rounded strings served by the JSON endpoints, so the export and
+        the screen cannot disagree.
+
+        Traces to BRD FR-28 to FR-30, NFR-04.
+
+        **Note:** export audit logging is deliberately out of scope for R1 and is a mandatory
+        gate before real customer data (BRD TODO-01, GATE-03).
+      responses:
+        '200':
+          description: CSV file.
+          headers:
+            Content-Disposition:
+              description: Attachment with the As-Of date embedded in the filename.
+              schema:
+                type: string
+                examples: ['attachment; filename="portgate-holdings-2026-08-13.csv"']
+            X-PortGate-As-Of:
+              description: As-Of date of the exported data, mirroring meta.asOfDate on JSON responses.
+              schema:
+                type: string
+                format: date
+          content:
+            text/csv:
+              schema:
+                type: string
+              examples:
+                sample:
+                  summary: First rows of a typical export
+                  value: |
+                    # PortGate Holdings Export
+                    # As Of,2026-08-13
+                    # Freshness,CURRENT
+                    securityName,tradingSymbol,isin,assetClass,sector,quantity,averageCost,currentPrice,currentValue,investedCost,unrealisedPnlAmount,unrealisedPnlPercent,portfolioWeightPercent,priceAvailable
+                    Reliance Industries Ltd,RELIANCE,INE002A01018,EQUITY,Energy,150.0000,2410.50,2895.75,434362.50,361575.00,72787.50,20.13,21.44,true
+                    Tata Consultancy Services Ltd,TCS,INE467B01029,EQUITY,Information Technology,60.0000,3820.00,3655.20,219312.00,229200.00,-9888.00,-4.31,10.82,true
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/NoDataLoaded'
+
+components:
+
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: portgate.sid
+      description: |
+        Server-side session identifier. Issued by `POST /auth/login` as an
+        `HttpOnly; Secure; SameSite=Strict` cookie. Sliding 5-minute idle expiry (BRD NFR-08).
+
+        A bearer token was rejected: a stateless token cannot express a sliding idle timeout
+        without refresh-token machinery, and `HttpOnly` keeps the credential out of reach of
+        script.
+
+  parameters:
+
+    Isin:
+      name: isin
+      in: path
+      required: true
+      description: International Securities Identification Number.
+      schema:
+        type: string
+        pattern: '^[A-Z]{2}[A-Z0-9]{9}[0-9]$'
+        examples: ['INE002A01018']
+
+    TrendFrom:
+      name: from
+      in: query
+      required: false
+      description: Inclusive start of the snapshot window. Defaults to 90 days before `to`.
+      schema:
+        type: string
+        format: date
+        examples: ['2026-05-15']
+
+    TrendTo:
+      name: to
+      in: query
+      required: false
+      description: Inclusive end of the snapshot window. Defaults to the current As-Of date.
+      schema:
+        type: string
+        format: date
+        examples: ['2026-08-13']
+
+  responses:
+
+    BadRequest:
+      description: The request was malformed or a parameter failed validation.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            malformed:
+              value:
+                type: https://portgate.internal/problems/validation-failed
+                title: Request validation failed
+                status: 400
+                detail: Path parameter 'isin' does not match the required format.
+                instance: /api/v1/holdings/NOTANISIN
+                errorCode: PG-VAL-400-01
+                traceId: c40a1e77-2d6b-4f92-a1c8-77b3e5d09aa4
+
+    Unauthorised:
+      description: |
+        No active session, or the session expired through the 5-minute idle timeout.
+        The client redirects to the login screen and surfaces the reason.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            noSession:
+              summary: No session present
+              value:
+                type: https://portgate.internal/problems/no-active-session
+                title: No active session
+                status: 401
+                detail: Authentication is required to access this resource.
+                instance: /api/v1/dashboard
+                errorCode: PG-AUTH-401-02
+                traceId: 7d3f9a10-5c22-4b8e-9f01-3a6c2e8d4b57
+            sessionExpired:
+              summary: Session expired through idle timeout
+              value:
+                type: https://portgate.internal/problems/session-expired
+                title: Session expired
+                status: 401
+                detail: The session ended after 5 minutes of inactivity.
+                instance: /api/v1/dashboard
+                errorCode: PG-AUTH-401-03
+                traceId: e2b41c95-08fa-4d63-b7a2-11c9f4e60d38
+
+    InternalError:
+      description: An unexpected server error occurred. The traceId correlates to the structured log entry.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            unexpected:
+              value:
+                type: https://portgate.internal/problems/internal-error
+                title: Internal server error
+                status: 500
+                detail: An unexpected error occurred. Quote the traceId when contacting support.
+                instance: /api/v1/dashboard
+                errorCode: PG-SRV-500-01
+                traceId: 5a8e0b62-9c31-4477-8e10-2fd6b3a91c04
+
+    NoDataLoaded:
+      description: |
+        No successful batch load has ever completed, so there is no book of record to serve.
+        This is the cold-start condition before the first daily run and is distinct from stale
+        data. Stale data still returns `200` with `meta.freshness` set to `STALE`, because BRD
+        FR-36 forbids blocking dashboard access due to staleness.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            coldStart:
+              value:
+                type: https://portgate.internal/problems/no-data-loaded
+                title: No data loaded
+                status: 503
+                detail: No successful daily load has completed yet. Contact Operations.
+                instance: /api/v1/dashboard
+                errorCode: PG-SRV-503-01
+                traceId: 8c15d7f3-4b02-49ae-91d6-6e0a2b7c5f19
+
+  schemas:
+
+    Money:
+      type: string
+      pattern: '^-?[0-9]+\.[0-9]{2}$'
+      description: |
+        Monetary amount in INR, as a JSON string pre-rounded server-side to 2 decimal places.
+
+        A string rather than a JSON number because `JSON.parse` produces an IEEE-754 double,
+        which is not an exact decimal type. Rounding is performed once, on the server, so the
+        JSON response and the CSV export are byte-identical for the same value.
+      examples: ['434362.50', '-9888.00']
+
+    Percent:
+      type: string
+      pattern: '^-?[0-9]+\.[0-9]{2}$'
+      description: Percentage value as a string, pre-rounded to 2 decimal places. Not multiplied by 100 again by the client.
+      examples: ['20.13', '-4.31']
+
+    Quantity:
+      type: string
+      pattern: '^[0-9]+\.[0-9]{4}$'
+      description: |
+        Holding or lot quantity as a string, to 4 decimal places. Stored as NUMERIC(18,4) rather
+        than an integer so that R2 asset classes with fractional units need no migration.
+      examples: ['150.0000']
+
+    Freshness:
+      type: string
+      enum: [CURRENT, STALE]
+      description: |
+        `CURRENT` - the most recent daily file was received and loaded successfully.
+        `STALE` - the daily file did not arrive or failed validation; the previous successful
+        load is being served and the client **must** display the stale-data banner (BRD FR-33,
+        FR-35).
+
+    Meta:
+      type: object
+      description: |
+        Freshness envelope returned with every successful response. Present on every endpoint so
+        that no client can consume portfolio data without having seen its freshness state.
+      required: [asOfDate, freshness, generatedAt]
+      properties:
+        asOfDate:
+          type: string
+          format: date
+          description: |
+            The single As-Of date to which both holding quantities and valuation prices are
+            aligned. Mismatched freshness between quantity and price is not permitted
+            (BRD DR-16).
+          examples: ['2026-08-13']
+        freshness:
+          $ref: '#/components/schemas/Freshness'
+        generatedAt:
+          type: string
+          format: date-time
+          description: Timestamp at which the serving process assembled this response. Not a data timestamp.
+          examples: ['2026-08-13T09:14:22+05:30']
+      additionalProperties: false
+
+    Problem:
+      type: object
+      description: |
+        RFC 9457 Problem Details, extended with two members. Served as
+        `application/problem+json` on every non-2xx response.
+      required: [type, title, status, errorCode, traceId]
+      properties:
+        type:
+          type: string
+          format: uri
+          description: URI identifying the problem type.
+        title:
+          type: string
+          description: Short, human-readable summary of the problem type. Stable across occurrences.
+        status:
+          type: integer
+          description: HTTP status code, duplicated for convenience.
+        detail:
+          type: string
+          description: Human-readable explanation specific to this occurrence.
+        instance:
+          type: string
+          description: URI reference identifying the specific occurrence.
+        errorCode:
+          type: string
+          pattern: '^PG-[A-Z]{3,4}-[0-9]{3}-[0-9]{2}$'
+          description: |
+            PortGate error code. Format `PG-<DOMAIN>-<HTTP STATUS>-<SEQUENCE>`. The stable
+            identifier clients branch on. `type` and `title` are for humans.
+          examples: ['PG-AUTH-401-03']
+        traceId:
+          type: string
+          format: uuid
+          description: |
+            Correlates this response to its structured log entry. R1 has no metrics or
+            dashboards (HLD 12), so logs are the only diagnostic surface and this is the only
+            way to find the relevant one.
+      additionalProperties: false
+
+    LoginRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username:
+          type: string
+          minLength: 1
+          maxLength: 64
+          examples: ['rohan.mehta']
+        password:
+          type: string
+          minLength: 1
+          maxLength: 256
+          format: password
+      additionalProperties: false
+
+    SessionInfo:
+      type: object
+      description: |
+        Identity shown in the dashboard header. No field is masked in R1 (BRD NFR-09); masking
+        the BO account number is a mandatory gate before real data (GATE-02).
+      required: [customerName, dematAccountNumber, idleTimeoutSeconds]
+      properties:
+        customerName:
+          type: string
+          examples: ['Rohan Mehta']
+        dematAccountNumber:
+          type: string
+          description: Depository BO account number, unmasked in R1.
+          examples: ['1208160012345678']
+        idleTimeoutSeconds:
+          type: integer
+          description: |
+            Server-side idle timeout, supplied so the client can position its warning modal
+            without hardcoding the value. The client timer is a user-experience affordance only.
+            The server remains the sole authority on session validity.
+          examples: [300]
+      additionalProperties: false
+
+    SessionResponse:
+      type: object
+      required: [meta, data]
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/SessionInfo'
+      additionalProperties: false
+
+    PortfolioSummary:
+      type: object
+      required:
+        - totalCurrentValue
+        - totalInvestedCost
+        - totalUnrealisedPnlAmount
+        - holdingCount
+        - excludedHoldingCount
+      properties:
+        totalCurrentValue:
+          $ref: '#/components/schemas/Money'
+        totalInvestedCost:
+          $ref: '#/components/schemas/Money'
+        totalUnrealisedPnlAmount:
+          allOf:
+            - $ref: '#/components/schemas/Money'
+          description: Total current value minus total invested cost, over the same set of holdings (BRD BR-04).
+        holdingCount:
+          type: integer
+          description: Holdings included in the totals above.
+        excludedHoldingCount:
+          type: integer
+          description: |
+            Holdings excluded from **all three** totals because no previous-close price was
+            available (BRD BR-12). When greater than zero the client displays an explanatory
+            note beneath the summary band. Excluding current value while retaining invested cost
+            would understate total unrealised P&L by exactly that holding's cost, so all three
+            figures exclude consistently.
+      additionalProperties: false
+
+    PortfolioSummaryResponse:
+      type: object
+      required: [meta, data]
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/PortfolioSummary'
+      additionalProperties: false
+
+    HoldingRow:
+      type: object
+      description: Minimal grid row. Full detail is served by `/holdings/{isin}` (BRD FR-09).
+      required: [isin, securityName, tradingSymbol, quantity, priceAvailable]
+      properties:
+        isin:
+          type: string
+          examples: ['INE002A01018']
+        securityName:
+          type: string
+          examples: ['Reliance Industries Ltd']
+        tradingSymbol:
+          type: string
+          description: Included so client-side search can match on symbol (BRD FR-19) without a second call.
+          examples: ['RELIANCE']
+        quantity:
+          $ref: '#/components/schemas/Quantity'
+        currentValue:
+          oneOf:
+            - $ref: '#/components/schemas/Money'
+            - type: 'null'
+          description: Null when no previous-close price is available (BRD BR-12).
+        unrealisedPnlAmount:
+          oneOf:
+            - $ref: '#/components/schemas/Money'
+            - type: 'null'
+          description: Null when no previous-close price is available.
+        priceAvailable:
+          type: boolean
+          description: |
+            When false the client renders the row with quantity and a clear price-unavailable
+            indicator, and the holding is absent from summary totals, allocations and movers.
+      additionalProperties: false
+
+    HoldingGroup:
+      type: object
+      description: |
+        One asset-class group. R1 yields exactly two groups, Equity and ETF. The structure is
+        retained deliberately so further asset classes can be added in a later release without
+        redesigning the grid (BRD FR-07 note).
+      required: [assetClass, holdingCount, groupCurrentValue, holdings]
+      properties:
+        assetClass:
+          type: string
+          enum: [EQUITY, ETF]
+        holdingCount:
+          type: integer
+        groupCurrentValue:
+          $ref: '#/components/schemas/Money'
+        holdings:
+          type: array
+          items:
+            $ref: '#/components/schemas/HoldingRow'
+      additionalProperties: false
+
+    HoldingsResponse:
+      type: object
+      required: [meta, data]
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          type: object
+          required: [groups]
+          properties:
+            groups:
+              type: array
+              items:
+                $ref: '#/components/schemas/HoldingGroup'
+          additionalProperties: false
+      additionalProperties: false
+
+    FifoLot:
+      type: object
+      description: |
+        One open FIFO lot. Lots are a derived artefact rebuilt in full from the immutable
+        historical transaction file on every batch run (HLD ADR-05).
+      required: [lotSequence, buyDate, quantity, buyPrice, investedCost]
+      properties:
+        lotSequence:
+          type: integer
+          description: Ordinal within the security, oldest lot first - the FIFO order.
+          examples: [1]
+        buyDate:
+          type: string
+          format: date
+          examples: ['2024-11-19']
+        quantity:
+          $ref: '#/components/schemas/Quantity'
+        buyPrice:
+          $ref: '#/components/schemas/Money'
+        investedCost:
+          allOf:
+            - $ref: '#/components/schemas/Money'
+          description: Lot quantity multiplied by lot buy price (BRD BR-02).
+      additionalProperties: false
+
+    HoldingDetail:
+      type: object
+      description: Security detail modal payload (BRD FR-14 to FR-16).
+      required:
+        - isin
+        - securityName
+        - tradingSymbol
+        - assetClass
+        - sector
+        - quantity
+        - averageCost
+        - investedCost
+        - priceAvailable
+        - lots
+      properties:
+        isin:
+          type: string
+        securityName:
+          type: string
+        tradingSymbol:
+          type: string
+        assetClass:
+          type: string
+          enum: [EQUITY, ETF]
+        sector:
+          type: string
+          description: From the static security master. `Unclassified` where the master has no sector (BRD FR-27).
+          examples: ['Energy']
+        quantity:
+          $ref: '#/components/schemas/Quantity'
+        averageCost:
+          allOf:
+            - $ref: '#/components/schemas/Money'
+          description: Invested cost divided by total quantity held (BRD BR-03).
+        investedCost:
+          allOf:
+            - $ref: '#/components/schemas/Money'
+          description: Sum of lot quantity multiplied by lot buy price across open FIFO lots (BRD BR-02).
+        currentPrice:
+          oneOf:
+            - $ref: '#/components/schemas/Money'
+            - type: 'null'
+          description: Previous close for both equities and ETFs (BRD BR-08). Null when unavailable.
+        currentValue:
+          oneOf:
+            - $ref: '#/components/schemas/Money'
+            - type: 'null'
+        unrealisedPnlAmount:
+          oneOf:
+            - $ref: '#/components/schemas/Money'
+            - type: 'null'
+        unrealisedPnlPercent:
+          oneOf:
+            - $ref: '#/components/schemas/Percent'
+            - type: 'null'
+        portfolioWeightPercent:
+          oneOf:
+            - $ref: '#/components/schemas/Percent'
+            - type: 'null'
+          description: |
+            Current value divided by total portfolio value (BRD BR-11). The denominator excludes
+            price-unavailable holdings, consistent with the summary band, so weights across
+            valued holdings sum to 100.
+        priceAvailable:
+          type: boolean
+        lots:
+          type: array
+          description: Open FIFO lots, oldest first. Populated even when the price is unavailable.
+          items:
+            $ref: '#/components/schemas/FifoLot'
+      additionalProperties: false
+
+    HoldingDetailResponse:
+      type: object
+      required: [meta, data]
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/HoldingDetail'
+      additionalProperties: false
+
+    AllocationSlice:
+      type: object
+      required: [label, currentValue, percent, holdingCount]
+      properties:
+        label:
+          type: string
+          description: Asset class or sector name. `Unclassified` where the security master has no sector.
+          examples: ['Information Technology']
+        currentValue:
+          $ref: '#/components/schemas/Money'
+        percent:
+          $ref: '#/components/schemas/Percent'
+        holdingCount:
+          type: integer
+      additionalProperties: false
+
+    AllocationResponse:
+      type: object
+      required: [meta, data]
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          type: object
+          required: [slices, totalValued]
+          properties:
+            slices:
+              type: array
+              items:
+                $ref: '#/components/schemas/AllocationSlice'
+            totalValued:
+              allOf:
+                - $ref: '#/components/schemas/Money'
+              description: Denominator used for the percentages. Excludes price-unavailable holdings.
+          additionalProperties: false
+      additionalProperties: false
+
+    Mover:
+      type: object
+      required: [isin, securityName, tradingSymbol, unrealisedPnlPercent, unrealisedPnlAmount]
+      properties:
+        isin:
+          type: string
+        securityName:
+          type: string
+        tradingSymbol:
+          type: string
+        unrealisedPnlPercent:
+          $ref: '#/components/schemas/Percent'
+        unrealisedPnlAmount:
+          $ref: '#/components/schemas/Money'
+      additionalProperties: false
+
+    MoversPanel:
+      type: object
+      required: [topGainers, topLosers, excludedFromRankingCount]
+      properties:
+        topGainers:
+          type: array
+          maxItems: 5
+          description: Descending by unrealised P&L percent (BRD BR-14).
+          items:
+            $ref: '#/components/schemas/Mover'
+        topLosers:
+          type: array
+          maxItems: 5
+          description: Ascending by unrealised P&L percent (BRD BR-15).
+          items:
+            $ref: '#/components/schemas/Mover'
+        excludedFromRankingCount:
+          type: integer
+          description: |
+            Holdings excluded from both lists because invested cost is zero or no price was
+            available. Surfaced so the panel can explain a shortfall rather than appear
+            arbitrarily truncated.
+      additionalProperties: false
+
+    MoversResponse:
+      type: object
+      required: [meta, data]
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/MoversPanel'
+      additionalProperties: false
+
+    SnapshotPoint:
+      type: object
+      required: [asOfDate, totalCurrentValue]
+      properties:
+        asOfDate:
+          type: string
+          format: date
+        totalCurrentValue:
+          $ref: '#/components/schemas/Money'
+      additionalProperties: false
+
+    TrendSeries:
+      type: object
+      required: [points, sufficientForTrend, windowFrom, windowTo]
+      properties:
+        points:
+          type: array
+          description: Ascending by As-Of date. May contain a single point at go-live.
+          items:
+            $ref: '#/components/schemas/SnapshotPoint'
+        sufficientForTrend:
+          type: boolean
+          description: |
+            False until at least 30 snapshots fall within the window. The client renders the
+            insufficient-data state rather than a misleading two-point line (BRD FR-26, RSK-03).
+        windowFrom:
+          type: string
+          format: date
+        windowTo:
+          type: string
+          format: date
+      additionalProperties: false
+
+    SnapshotsResponse:
+      type: object
+      required: [meta, data]
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/TrendSeries'
+      additionalProperties: false
+
+    DashboardResponse:
+      type: object
+      description: |
+        BFF aggregate. Composed from the same stored data the generic resources serve. It adds
+        no figure that cannot be obtained from them individually, so a Phase 2 mobile client
+        using only the generic resources sees identical numbers.
+      required: [meta, data]
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          type: object
+          required:
+            - session
+            - summary
+            - holdings
+            - assetAllocation
+            - sectorAllocation
+            - movers
+            - trend
+          properties:
+            session:
+              $ref: '#/components/schemas/SessionInfo'
+            summary:
+              $ref: '#/components/schemas/PortfolioSummary'
+            holdings:
+              type: object
+              required: [groups]
+              properties:
+                groups:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/HoldingGroup'
+              additionalProperties: false
+            assetAllocation:
+              type: object
+              required: [slices, totalValued]
+              properties:
+                slices:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/AllocationSlice'
+                totalValued:
+                  $ref: '#/components/schemas/Money'
+              additionalProperties: false
+            sectorAllocation:
+              type: object
+              required: [slices, totalValued]
+              properties:
+                slices:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/AllocationSlice'
+                totalValued:
+                  $ref: '#/components/schemas/Money'
+              additionalProperties: false
+            movers:
+              $ref: '#/components/schemas/MoversPanel'
+            trend:
+              $ref: '#/components/schemas/TrendSeries'
+          additionalProperties: false
+      additionalProperties: false

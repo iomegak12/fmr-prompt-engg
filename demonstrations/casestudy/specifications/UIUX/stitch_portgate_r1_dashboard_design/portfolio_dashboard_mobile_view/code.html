@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PortGate R1 - Mobile Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#b12b31",
+                    "on-tertiary-fixed-variant": "#693b15",
+                    "primary": "#004851",
+                    "outline": "#6f797a",
+                    "surface-container": "#eceeef",
+                    "on-primary-container": "#97dae5",
+                    "inverse-primary": "#8fd1dc",
+                    "surface-variant": "#e1e3e3",
+                    "secondary-container": "#fc6262",
+                    "surface-bright": "#f8fafa",
+                    "surface-dim": "#d8dadb",
+                    "on-surface-variant": "#3f484a",
+                    "primary-fixed-dim": "#8fd1dc",
+                    "secondary-fixed": "#ffdad7",
+                    "surface-container-highest": "#e1e3e3",
+                    "error-container": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "primary-fixed": "#abedf9",
+                    "on-primary-fixed-variant": "#004f58",
+                    "on-tertiary-container": "#ffc298",
+                    "on-secondary-container": "#65000d",
+                    "tertiary": "#623510",
+                    "on-secondary-fixed": "#410005",
+                    "on-tertiary-fixed": "#301400",
+                    "surface": "#f8fafa",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed": "#ffdcc5",
+                    "inverse-surface": "#2e3132",
+                    "secondary-fixed-dim": "#ffb3af",
+                    "tertiary-container": "#7e4c25",
+                    "surface-container-high": "#e6e8e9",
+                    "background": "#f8fafa",
+                    "inverse-on-surface": "#eff1f1",
+                    "error": "#ba1a1a",
+                    "on-background": "#191c1d",
+                    "on-secondary-fixed-variant": "#8f0e1c",
+                    "on-surface": "#191c1d",
+                    "on-secondary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed-dim": "#fcb888",
+                    "on-tertiary": "#ffffff",
+                    "primary-container": "#15616b",
+                    "outline-variant": "#bfc8ca",
+                    "surface-container-low": "#f2f4f4",
+                    "surface-tint": "#1f6771",
+                    "on-primary-fixed": "#001f24",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "margin-desktop": "40px",
+                    "base": "8px",
+                    "card-padding": "24px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "display-data-mobile": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-muted": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "display-data": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-data-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-muted": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-data": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .custom-shadow {
+            box-shadow: 0px 4px 12px rgba(21, 97, 107, 0.04);
+        }
+    </style>
+<script>
+        function toggleDrawer() {
+            const drawer = document.getElementById('mobile-drawer');
+            const overlay = document.getElementById('drawer-overlay');
+            const isClosed = drawer.classList.contains('-translate-x-full');
+            
+            if (isClosed) {
+                drawer.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+                overlay.classList.add('block');
+            } else {
+                drawer.classList.add('-translate-x-full');
+                overlay.classList.remove('block');
+                overlay.classList.add('hidden');
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Mobile Top App Bar (TopNavBar Adaptation) -->
+<header class="bg-surface border-b border-outline-variant shadow-sm docked full-width top-0 sticky z-40 flex justify-between items-center w-full px-margin-mobile py-4">
+<!-- Hamburger Menu Toggle -->
+<button class="p-2 -ml-2 text-primary focus:outline-none focus:ring-2 focus:ring-primary/50 rounded-full hover:bg-surface-variant transition-colors active:opacity-80 scale-98 transition-all" onclick="toggleDrawer()">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<!-- Brand / Identity -->
+<div class="text-headline-md font-headline-md font-bold text-primary flex-1 text-center">
+            PortGate R1
+        </div>
+<!-- Global Actions -->
+<div class="flex items-center">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary/50 rounded-full active:opacity-80 scale-98 transition-all">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+</header>
+<!-- Drawer Navigation (SideNavBar Adaptation) -->
+<div class="fixed inset-0 bg-inverse-surface/40 z-40 hidden transition-opacity backdrop-blur-sm" id="drawer-overlay" onclick="toggleDrawer()"></div>
+<div class="fixed left-0 top-0 h-full w-[280px] bg-primary shadow-sm flex flex-col py-base transform -translate-x-full transition-transform duration-200 ease-in-out z-50 overflow-y-auto" id="mobile-drawer">
+<div class="flex justify-end px-4 pt-2 mb-4">
+<button class="text-on-primary/70 hover:text-on-primary p-2 focus:outline-none rounded-full focus:bg-primary-container/20 transition-colors" onclick="toggleDrawer()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="px-6 mb-8 flex flex-col gap-4">
+<div class="w-16 h-16 rounded-full bg-surface-container overflow-hidden border-2 border-primary-container shadow-sm">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of an Indian male executive, dimly lit studio portrait with high contrast, crisp focus, wearing a tailored navy suit against a deep teal backdrop, exuding confidence and institutional trust. 4k resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaE0fm6pjFUjeYf4qo-o1H8CUDfTE8qkQh-Y-xhVSaBDQr2CrFM3aedbFtwWwoHRbkHXQgr-_AqtAMS3Qix7Zsw0PqtjMaQUP-9mIahh7WERYr6HIphs6fybBXGLKyOsou9jESvYgLLu9Zx0I0lrRIhHIhj7DnPSdfpiLAWJR66AYSfFsn9AGsOIVYmkYW6GaMA0psReCblQIR1xkP5m4ScKvrCgMAZ1uiHGd978CRkwiDECNY4tr5"/>
+</div>
+<div>
+<h2 class="text-headline-md font-headline-md font-extrabold text-on-primary">PortGate R1</h2>
+<p class="text-body-sm font-body-sm text-on-primary-container">Wealth Portfolio</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1 w-full">
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-6 py-4 bg-primary-container/10 border-l-4 border-secondary text-on-primary font-bold hover:bg-primary-container/10 transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-body-sm font-body-sm text-[15px]">Dashboard</span>
+</a>
+<!-- Inactive Tab -->
+<a class="flex items-center gap-3 px-6 py-4 text-on-primary/70 hover:text-on-primary hover:bg-primary-container/10 transition-colors border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-body-sm font-body-sm text-[15px]">Logout</span>
+</a>
+</nav>
+</div>
+<!-- Main Canvas -->
+<main class="w-full max-w-md mx-auto min-h-[calc(100vh-64px)] pb-24">
+<div class="px-margin-mobile py-6 flex flex-col gap-8">
+<!-- Context Header -->
+<section class="flex flex-col gap-2">
+<h1 class="text-display-data-mobile font-display-data-mobile text-on-surface tracking-tight">Namaste, Rahul</h1>
+<div class="inline-flex items-center self-start gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/60 text-label-muted font-label-muted text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">update</span>
+                    As of Oct 24, 2023
+                </div>
+</section>
+<!-- Stacked Summary Tiles -->
+<section class="flex flex-col gap-base">
+<!-- Hero Value Card -->
+<div class="bg-surface rounded-xl border border-surface-variant p-4 custom-shadow relative overflow-hidden group">
+<!-- Subtle ambient glow top right -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/5 rounded-full blur-2xl"></div>
+<h3 class="text-label-muted font-label-muted text-outline uppercase tracking-widest mb-2">Total Portfolio Value</h3>
+<div class="text-display-data font-display-data text-primary mb-1">₹ 2.45 Cr</div>
+<div class="flex items-center gap-1.5 mt-2">
+<div class="flex items-center justify-center w-5 h-5 rounded-full bg-primary/10">
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">arrow_upward</span>
+</div>
+<span class="text-body-sm font-body-sm font-semibold text-primary">+1.24%</span>
+<span class="text-label-muted font-label-muted text-outline ml-1">Today</span>
+</div>
+</div>
+<!-- Secondary Metrics Row -->
+<div class="flex gap-base w-full">
+<div class="flex-1 bg-surface rounded-xl border border-surface-variant p-4 custom-shadow">
+<h3 class="text-label-muted font-label-muted text-outline uppercase tracking-widest mb-1.5">Day Change</h3>
+<div class="text-headline-md font-headline-md text-on-surface">₹ 2.94 L</div>
+<div class="text-label-muted font-label-muted text-primary mt-1 flex items-center">
+<span class="material-symbols-outlined text-[12px] mr-0.5">arrow_upward</span> +₹ 4,500
+                        </div>
+</div>
+<div class="flex-1 bg-surface rounded-xl border border-surface-variant p-4 custom-shadow">
+<h3 class="text-label-muted font-label-muted text-outline uppercase tracking-widest mb-1.5">Total Return</h3>
+<div class="text-headline-md font-headline-md text-on-surface">₹ 45.8 L</div>
+<div class="text-label-muted font-label-muted text-primary mt-1 flex items-center">
+<span class="material-symbols-outlined text-[12px] mr-0.5">arrow_upward</span> +22.8%
+                        </div>
+</div>
+</div>
+</section>
+<!-- Insights (Single Column Stack) -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center mb-1">
+<div class="w-1 h-5 bg-secondary rounded-r-full mr-3 -ml-margin-mobile"></div>
+<h2 class="text-headline-md font-headline-md text-primary">Insights</h2>
+</div>
+<!-- Asset Allocation -->
+<div class="bg-surface rounded-xl border border-surface-variant p-4 custom-shadow">
+<h3 class="text-label-muted font-label-muted text-outline uppercase tracking-widest mb-4">Asset Allocation</h3>
+<!-- Progress Bar Viz -->
+<div class="h-2.5 w-full flex rounded-full overflow-hidden mb-4 bg-surface-container">
+<div class="bg-primary h-full transition-all duration-1000" style="width: 60%"></div>
+<div class="bg-primary/50 h-full transition-all duration-1000" style="width: 25%"></div>
+<div class="bg-secondary/80 h-full transition-all duration-1000" style="width: 15%"></div>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<div class="flex items-center gap-2.5">
+<div class="w-2.5 h-2.5 rounded-sm bg-primary"></div>
+<span class="text-on-surface font-medium">Equity</span>
+</div>
+<span class="text-on-surface-variant">60%</span>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<div class="flex items-center gap-2.5">
+<div class="w-2.5 h-2.5 rounded-sm bg-primary/50"></div>
+<span class="text-on-surface font-medium">Fixed Income</span>
+</div>
+<span class="text-on-surface-variant">25%</span>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<div class="flex items-center gap-2.5">
+<div class="w-2.5 h-2.5 rounded-sm bg-secondary/80"></div>
+<span class="text-on-surface font-medium">Alternatives</span>
+</div>
+<span class="text-on-surface-variant">15%</span>
+</div>
+</div>
+</div>
+<!-- Sector Exposure -->
+<div class="bg-surface rounded-xl border border-surface-variant p-4 custom-shadow">
+<h3 class="text-label-muted font-label-muted text-outline uppercase tracking-widest mb-4">Top Sectors</h3>
+<div class="flex flex-col">
+<div class="flex justify-between items-center py-2.5 border-b border-surface-container-low">
+<span class="text-body-sm font-body-sm text-on-surface font-medium">Financial Services</span>
+<span class="text-body-sm font-body-sm text-primary font-semibold">32.4%</span>
+</div>
+<div class="flex justify-between items-center py-2.5 border-b border-surface-container-low">
+<span class="text-body-sm font-body-sm text-on-surface font-medium">Information Tech</span>
+<span class="text-body-sm font-body-sm text-primary font-semibold">18.1%</span>
+</div>
+<div class="flex justify-between items-center py-2.5">
+<span class="text-body-sm font-body-sm text-on-surface font-medium">Consumer Goods</span>
+<span class="text-body-sm font-body-sm text-primary font-semibold">14.7%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Scrollable Holdings Grid (Simplified) -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center">
+<div class="w-1 h-5 bg-secondary rounded-r-full mr-3 -ml-margin-mobile"></div>
+<h2 class="text-headline-md font-headline-md text-primary">Holdings</h2>
+</div>
+<button class="text-label-muted font-label-muted text-primary font-semibold tracking-wide hover:opacity-80 transition-opacity uppercase">See All</button>
+</div>
+<div class="bg-surface border border-surface-variant rounded-xl overflow-hidden custom-shadow">
+<!-- Table Header -->
+<div class="flex px-4 py-3 bg-surface-container-lowest border-b border-surface-variant">
+<div class="flex-[2] text-label-muted font-label-muted text-outline uppercase tracking-wider">Security</div>
+<div class="flex-1 text-right text-label-muted font-label-muted text-outline uppercase tracking-wider">Value (₹)</div>
+<div class="flex-1 text-right text-label-muted font-label-muted text-outline uppercase tracking-wider">P&amp;L</div>
+</div>
+<!-- Rows Container (Scrollable if many, but keeping it fixed size for demo) -->
+<div class="flex flex-col divide-y divide-surface-container-low">
+<!-- Row 1 -->
+<div class="flex items-center px-4 py-3.5 hover:bg-surface-container-low/50 transition-colors">
+<div class="flex-[2] flex flex-col pr-2">
+<span class="text-body-sm font-body-sm font-semibold text-on-surface truncate">HDFCBANK</span>
+<span class="text-label-muted font-label-muted text-on-surface-variant mt-0.5">Qty: 2,500</span>
+</div>
+<div class="flex-1 text-right text-body-sm font-body-sm text-on-surface font-medium">38.75 L</div>
+<div class="flex-1 text-right flex flex-col items-end justify-center">
+<div class="inline-flex items-center gap-0.5 text-primary bg-primary/5 px-1.5 py-0.5 rounded text-label-muted font-label-muted font-semibold">
+<span class="material-symbols-outlined text-[10px]">arrow_upward</span>4.2%
+                                </div>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="flex items-center px-4 py-3.5 hover:bg-surface-container-low/50 transition-colors">
+<div class="flex-[2] flex flex-col pr-2">
+<span class="text-body-sm font-body-sm font-semibold text-on-surface truncate">INFY</span>
+<span class="text-label-muted font-label-muted text-on-surface-variant mt-0.5">Qty: 1,200</span>
+</div>
+<div class="flex-1 text-right text-body-sm font-body-sm text-on-surface font-medium">18.24 L</div>
+<div class="flex-1 text-right flex flex-col items-end justify-center">
+<div class="inline-flex items-center gap-0.5 text-secondary bg-secondary/5 px-1.5 py-0.5 rounded text-label-muted font-label-muted font-semibold">
+<span class="material-symbols-outlined text-[10px]">arrow_downward</span>1.1%
+                                </div>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="flex items-center px-4 py-3.5 hover:bg-surface-container-low/50 transition-colors">
+<div class="flex-[2] flex flex-col pr-2">
+<span class="text-body-sm font-body-sm font-semibold text-on-surface truncate">RELIANCE</span>
+<span class="text-label-muted font-label-muted text-on-surface-variant mt-0.5">Qty: 850</span>
+</div>
+<div class="flex-1 text-right text-body-sm font-body-sm text-on-surface font-medium">21.42 L</div>
+<div class="flex-1 text-right flex flex-col items-end justify-center">
+<div class="inline-flex items-center gap-0.5 text-primary bg-primary/5 px-1.5 py-0.5 rounded text-label-muted font-label-muted font-semibold">
+<span class="material-symbols-outlined text-[10px]">arrow_upward</span>8.5%
+                                </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

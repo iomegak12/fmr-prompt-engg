@@ -1,0 +1,30 @@
+# Build context hygiene. Everything excluded here either bloats the image,
+# leaks a secret, or invalidates the layer cache on every edit.
+
+node_modules
+npm-debug.log*
+coverage
+dist
+.nyc_output
+
+# Secrets. `.env` must never enter an image — configuration arrives from the
+# environment at run time. `.env.example` is documentation and is harmless,
+# but is excluded too so the image carries no env file at all.
+.env
+.env.*
+
+# Test and tooling assets have no role at run time
+tests
+eslint.config.js
+jsconfig.json
+.eslintcache
+
+# Runtime data directories are host-mounted volumes, never baked in
+data
+
+# VCS and editor
+.git
+.gitignore
+.vscode
+.idea
+*.md

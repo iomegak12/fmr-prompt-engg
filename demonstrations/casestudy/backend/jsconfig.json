@@ -1,0 +1,21 @@
+{
+  "//": "MC-04 (LLD 4.4). checkJs is false globally so a file opts in with a",
+  "//2": "`// @ts-check` directive. The calculation modules carry it without",
+  "//3": "exception; a missing directive there is a review failure.",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022"],
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+    "strict": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "types": ["node"]
+  },
+  "include": ["main.js", "src/**/*.js", "scripts/**/*.js", "tests/**/*.js"],
+  "exclude": ["node_modules", "coverage", "dist", "data"]
+}

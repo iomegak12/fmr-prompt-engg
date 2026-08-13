@@ -1,0 +1,78 @@
+# ---------------------------------------------------------------------------
+# PortGate case study — ignore rules
+# Markdown under specifications/ is the source of truth and is always tracked.
+# ---------------------------------------------------------------------------
+
+# Office lock / temporary files -- Word leaves these behind while a .docx is open
+~$*
+*.tmp
+*.temp
+.~lock.*#
+
+# Rendered / exported artefacts that are regenerated from Markdown
+# (Committed .docx distributions are force-added deliberately; see CONTRIBUTING.md)
+*.pdf
+*.docx.bak
+export/
+out/
+dist/
+build/
+
+# Editor and IDE
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+.obsidian/
+
+# Excalidraw autosave
+*.excalidraw.bak
+
+# Claude Code local state (shared settings.json is tracked, local overrides are not)
+.claude/settings.local.json
+.claude/local/
+CLAUDE.local.md
+
+# OS cruft
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Secrets and local environment -- nothing in this repo should need them,
+# but the rule stays so an accidental drop is never committed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+credentials.json
+secrets/
+
+# Synthetic data drops used in demos (regenerable, sometimes large)
+data/generated/
+*.csv.gz
+*.parquet
+
+# Logs
+*.log
+logs/
+
+# Node / Python -- present only if a demo build is added later
+node_modules/
+.npm/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/

@@ -1,0 +1,72 @@
+# Alert rules for the two failure modes the HLD singles out as most likely to
+# reach a customer unnoticed.
+
+groups:
+  - name: portgate-batch
+    interval: 30s
+    rules:
+      # LLD 26.4: the watchdog cut-off is 08:00 IST, one hour before the 09:00
+      # service window. This is the metric-side backstop to the SMTP alert —
+      # HLD 8.5 requires an independent path because SMTP can itself be down.
+      - alert: BatchDidNotRun
+        expr: time() - max(batch_last_run_timestamp_seconds{status="SUCCESS"}) > 93600
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: No successful batch run in over 26 hours
+          description: >-
+            The daily batch has not completed successfully since
+            {{ $value | humanizeDuration }} ago. The dashboard is serving stale
+            data (BRD FR-32). Check the batch container and the inbound drop.
+
+      # BRD FR-35 forbids stale data being presented as current. The banner
+      # handles the customer side; this handles the Operations side.
+      - alert: DataIsStale
+        expr: portgate_data_freshness == 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: Published portfolio data is marked STALE
+          description: >-
+            system_state.freshness is STALE. The previous successful load is
+            still being served and the stale banner is visible to customers.
+
+  - name: portgate-api
+    interval: 30s
+    rules:
+      # BRD NFR-01 targets a 2-second P95.
+      - alert: ApiLatencyBudgetBreached
+        expr: >-
+          histogram_quantile(0.95,
+            sum by (le) (rate(http_request_duration_seconds_bucket{job="portgate-api"}[5m]))
+          ) > 2
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: API P95 latency is above the 2s NFR-01 target
+
+      - alert: ApiErrorRateElevated
+        expr: >-
+          sum(rate(http_request_duration_seconds_count{job="portgate-api",status=~"5.."}[5m]))
+          /
+          sum(rate(http_request_duration_seconds_count{job="portgate-api"}[5m])) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: More than 5% of API requests are returning 5xx
+
+      # A response-validation failure is OUR defect reaching the wire. LLD 4.5
+      # makes this the executable half of the RSK-11 mitigation.
+      - alert: ContractViolationsDetected
+        expr: increase(contract_violations_total{kind="response"}[15m]) > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: A response violated the OpenAPI contract
+          description: >-
+            A handler returned a payload the contract does not declare. This is
+            the drift HLD RSK-11 warns about. Fix before it reaches UAT.

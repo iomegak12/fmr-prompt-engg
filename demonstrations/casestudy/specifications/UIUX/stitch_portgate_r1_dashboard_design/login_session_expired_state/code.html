@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PortGate R1 - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#b12b31",
+                        "on-tertiary-fixed-variant": "#693b15",
+                        "primary": "#004851",
+                        "outline": "#6f797a",
+                        "surface-container": "#eceeef",
+                        "on-primary-container": "#97dae5",
+                        "inverse-primary": "#8fd1dc",
+                        "surface-variant": "#e1e3e3",
+                        "secondary-container": "#fc6262",
+                        "surface-bright": "#f8fafa",
+                        "surface-dim": "#d8dadb",
+                        "on-surface-variant": "#3f484a",
+                        "primary-fixed-dim": "#8fd1dc",
+                        "secondary-fixed": "#ffdad7",
+                        "surface-container-highest": "#e1e3e3",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#abedf9",
+                        "on-primary-fixed-variant": "#004f58",
+                        "on-tertiary-container": "#ffc298",
+                        "on-secondary-container": "#65000d",
+                        "tertiary": "#623510",
+                        "on-secondary-fixed": "#410005",
+                        "on-tertiary-fixed": "#301400",
+                        "surface": "#f8fafa",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdcc5",
+                        "inverse-surface": "#2e3132",
+                        "secondary-fixed-dim": "#ffb3af",
+                        "tertiary-container": "#7e4c25",
+                        "surface-container-high": "#e6e8e9",
+                        "background": "#f8fafa",
+                        "inverse-on-surface": "#eff1f1",
+                        "error": "#ba1a1a",
+                        "on-background": "#191c1d",
+                        "on-secondary-fixed-variant": "#8f0e1c",
+                        "on-surface": "#191c1d",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#fcb888",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#15616b",
+                        "outline-variant": "#bfc8ca",
+                        "surface-container-low": "#f2f4f4",
+                        "surface-tint": "#1f6771",
+                        "on-primary-fixed": "#001f24",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-desktop": "40px",
+                        "base": "8px",
+                        "card-padding": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "display-data-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-muted": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display-data": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-data-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-muted": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-data": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Emulating the specific shadow from guidance without arbitrary values in HTML */
+        .card-shadow {
+            box-shadow: 0px 4px 12px rgba(21, 97, 107, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-surface-container-low min-h-screen flex items-center justify-center p-4 antialiased text-on-surface">
+<main class="w-full max-w-[440px]">
+<!-- Centered Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-surface-variant p-10 card-shadow flex flex-col gap-10">
+<!-- Branding Header -->
+<div class="flex flex-col items-center justify-center text-center gap-2">
+<div class="w-12 h-12 bg-primary-container rounded-lg flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-on-primary-container text-[28px] fill-icon">account_balance</span>
+</div>
+<h1 class="text-headline-md font-headline-md font-extrabold text-primary tracking-tight">PortGate R1</h1>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Wealth Portfolio Access</p>
+</div>
+<!-- Session Expired Alert -->
+<div class="bg-error-container rounded-lg p-4 flex items-start gap-3 border border-error-container/50">
+<span class="material-symbols-outlined text-on-error-container mt-0.5">info</span>
+<p class="text-body-sm font-body-sm text-on-error-container leading-relaxed">
+                    Your session has expired for your security. Please log in again to continue.
+                </p>
+</div>
+<!-- Login Form -->
+<form class="flex flex-col gap-6" onsubmit="event.preventDefault();">
+<!-- Username Field -->
+<div class="flex flex-col gap-2">
+<label class="text-label-muted font-label-muted text-on-surface-variant uppercase tracking-wider" for="username">Username</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant pointer-events-none">person</span>
+<input class="w-full h-[52px] pl-10 pr-4 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-lg font-body-lg text-on-surface placeholder:text-outline-variant focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all shadow-sm" id="username" name="username" placeholder="Enter your username" type="text"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<label class="text-label-muted font-label-muted text-on-surface-variant uppercase tracking-wider" for="password">Password</label>
+<a class="text-label-muted font-label-muted text-primary hover:underline" href="#">Forgot?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant pointer-events-none">lock</span>
+<input class="w-full h-[52px] pl-10 pr-4 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-lg font-body-lg text-on-surface placeholder:text-outline-variant focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all shadow-sm" id="password" name="password" placeholder="Enter your password" type="password"/>
+</div>
+</div>
+<!-- Submit Action -->
+<div class="pt-4">
+<button class="w-full h-[56px] bg-primary text-on-primary text-headline-md font-headline-md rounded-lg flex items-center justify-center gap-2 hover:bg-surface-tint transition-colors active:scale-[0.98] shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]" type="submit">
+                        Sign In
+                        <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</form>
+<!-- Security Footer -->
+<div class="flex items-center justify-center gap-2 text-on-surface-variant opacity-70">
+<span class="material-symbols-outlined text-[16px]">shield</span>
+<span class="text-label-muted font-label-muted">Bank-grade 256-bit encryption</span>
+</div>
+</div>
+</main>
+</body></html>

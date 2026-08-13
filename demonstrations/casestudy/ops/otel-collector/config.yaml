@@ -1,0 +1,58 @@
+# PortGate R1 — OpenTelemetry Collector.
+#
+# Scope is deliberately narrow. The application exports TRACES here over
+# OTLP/HTTP; metrics go straight from prom-client to Prometheus and never enter
+# this pipeline (decision D-05). Adding a metrics pipeline here would create two
+# paths to the same numbers and a reconciliation problem nobody asked for.
+
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+      grpc:
+        endpoint: 0.0.0.0:4317
+
+processors:
+  # Bounds collector memory so a trace burst cannot pressure the other
+  # containers on a single-VM deployment.
+  memory_limiter:
+    check_interval: 5s
+    limit_percentage: 75
+    spike_limit_percentage: 20
+
+  batch:
+    timeout: 5s
+    send_batch_size: 512
+
+exporters:
+  # R1 has no trace backend. Traces are logged so a developer can confirm the
+  # pipeline works end to end; swapping in Tempo later is an exporter change
+  # and nothing else.
+  debug:
+    verbosity: normal
+
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+service:
+  extensions: [health_check]
+  telemetry:
+    metrics:
+      # Scraped by Prometheus as the `otel-collector` job.
+      #
+      # `service.telemetry.metrics.address` was removed in collector 0.123 in
+      # favour of this reader block. The old key is a hard startup failure, not
+      # a warning — which is exactly why every image below is version-pinned.
+      readers:
+        - pull:
+            exporter:
+              prometheus:
+                host: 0.0.0.0
+                port: 8888
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [debug]

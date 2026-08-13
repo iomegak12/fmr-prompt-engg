@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PortGate R1 - Wealth Portfolio Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#b12b31",
+                        "on-tertiary-fixed-variant": "#693b15",
+                        "primary": "#004851",
+                        "outline": "#6f797a",
+                        "surface-container": "#eceeef",
+                        "on-primary-container": "#97dae5",
+                        "inverse-primary": "#8fd1dc",
+                        "surface-variant": "#e1e3e3",
+                        "secondary-container": "#fc6262",
+                        "surface-bright": "#f8fafa",
+                        "surface-dim": "#d8dadb",
+                        "on-surface-variant": "#3f484a",
+                        "primary-fixed-dim": "#8fd1dc",
+                        "secondary-fixed": "#ffdad7",
+                        "surface-container-highest": "#e1e3e3",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#abedf9",
+                        "on-primary-fixed-variant": "#004f58",
+                        "on-tertiary-container": "#ffc298",
+                        "on-secondary-container": "#65000d",
+                        "tertiary": "#623510",
+                        "on-secondary-fixed": "#410005",
+                        "on-tertiary-fixed": "#301400",
+                        "surface": "#f8fafa",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdcc5",
+                        "inverse-surface": "#2e3132",
+                        "secondary-fixed-dim": "#ffb3af",
+                        "tertiary-container": "#7e4c25",
+                        "surface-container-high": "#e6e8e9",
+                        "background": "#f8fafa",
+                        "inverse-on-surface": "#eff1f1",
+                        "error": "#ba1a1a",
+                        "on-background": "#191c1d",
+                        "on-secondary-fixed-variant": "#8f0e1c",
+                        "on-surface": "#191c1d",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#fcb888",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#15616b",
+                        "outline-variant": "#bfc8ca",
+                        "surface-container-low": "#f2f4f4",
+                        "surface-tint": "#1f6771",
+                        "on-primary-fixed": "#001f24",
+                        "surface-container-lowest": "#ffffff",
+                        "amber-banner": "#FFF8E1",
+                        "amber-banner-text": "#F57F17",
+                        "teal-green": "#0F9D58"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-desktop": "40px",
+                        "base": "8px",
+                        "card-padding": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "display-data-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-muted": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display-data": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-data-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-muted": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-data": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #F2F6F9; }
+        .card-shadow { box-shadow: 0px 4px 12px rgba(21, 97, 107, 0.04); }
+        .hairline-border { border: 1px solid #E4EBF1; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.filled { font-variation-settings: 'FILL' 1; }
+        
+        /* Simulating charts for aesthetics */
+        .chart-placeholder {
+            background: linear-gradient(180deg, rgba(0, 72, 81, 0.05) 0%, rgba(0, 72, 81, 0) 100%);
+            border-bottom: 2px solid #004851;
+            position: relative;
+        }
+        .chart-placeholder::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #004851, transparent);
+        }
+        
+        .donut-segment-1 { stroke-dasharray: 60 40; stroke-dashoffset: 25; }
+        .donut-segment-2 { stroke-dasharray: 25 75; stroke-dashoffset: -35; }
+        .donut-segment-3 { stroke-dasharray: 15 85; stroke-dashoffset: -60; }
+    </style>
+</head>
+<body class="text-on-surface min-h-screen flex">
+<!-- Slim Collapsed Side Rail -->
+<aside class="fixed left-0 top-0 h-full w-[80px] bg-primary dark:bg-primary-container flex flex-col py-base shadow-sm z-50">
+<div class="flex-1 flex flex-col items-center gap-6 pt-6">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-bold mb-4">
+                P1
+            </div>
+<!-- Dashboard (Active) -->
+<button aria-label="Dashboard" class="flex flex-col items-center justify-center w-full py-4 relative group">
+<div class="absolute left-0 top-1/2 -translate-y-1/2 h-8 w-1 bg-secondary rounded-r-full"></div>
+<div class="w-12 h-12 flex items-center justify-center rounded-lg bg-primary-container/10 text-on-primary">
+<span class="material-symbols-outlined filled">dashboard</span>
+</div>
+</button>
+</div>
+<div class="flex flex-col items-center pb-6">
+<!-- Logout (Inactive) -->
+<button aria-label="Logout" class="flex flex-col items-center justify-center w-full py-4 group hover:bg-primary-container/10 transition-colors">
+<div class="w-12 h-12 flex items-center justify-center rounded-lg text-on-primary/70 group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">logout</span>
+</div>
+</button>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<main class="ml-[80px] flex-1 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface-dim docked full-width top-0 sticky z-40 border-b border-outline-variant shadow-sm flex justify-between items-center w-full px-margin-desktop py-4 h-[72px]">
+<div class="flex items-center gap-6">
+<h1 class="text-headline-md font-headline-md font-bold text-primary">PortGate R1</h1>
+<nav class="hidden md:flex gap-6">
+<!-- Navigation link representing active context if it were top-level, but here it's greeting -->
+<span class="text-primary font-bold border-b-2 border-primary pb-1">Namaste, Rahul</span>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<!-- Live Search -->
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/50 text-sm">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low hairline-border rounded-lg text-body-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary w-[240px] transition-all" placeholder="Search ISIN, holdings..." type="text"/>
+</div>
+<!-- Trailing Chip -->
+<div class="bg-surface-container-low px-3 py-1.5 rounded-full flex items-center gap-2 hairline-border">
+<span class="material-symbols-outlined text-[16px] text-primary">schedule</span>
+<span class="text-label-muted font-label-muted text-on-surface-variant">As of Oct 24, 2023</span>
+</div>
+</div>
+</header>
+<!-- Amber Banner -->
+<div class="w-full bg-amber-banner px-margin-desktop py-3 flex items-center gap-3 border-b border-amber-banner-text/20">
+<span class="material-symbols-outlined text-amber-banner-text">warning</span>
+<span class="text-body-sm font-body-sm text-amber-banner-text font-medium">Market data is currently stale. Last updated 15 minutes ago.</span>
+</div>
+<!-- Dashboard Canvas -->
+<div class="px-margin-desktop py-10 flex-1 flex flex-col gap-10">
+<!-- Summary Band (4 tiles) -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+<!-- Total Current Value -->
+<div class="bg-surface rounded-xl card-padding hairline-border card-shadow flex flex-col gap-2">
+<h3 class="text-label-muted font-label-muted text-on-surface-variant uppercase tracking-wider">Total Current Value</h3>
+<div class="text-display-data font-display-data text-on-surface">₹22,45,680.50</div>
+</div>
+<!-- Total Invested Cost -->
+<div class="bg-surface rounded-xl card-padding hairline-border card-shadow flex flex-col gap-2">
+<h3 class="text-label-muted font-label-muted text-on-surface-variant uppercase tracking-wider">Total Invested Cost</h3>
+<div class="text-display-data font-display-data text-on-surface">₹18,50,000.00</div>
+</div>
+<!-- Total Unrealised Gain -->
+<div class="bg-surface rounded-xl card-padding hairline-border card-shadow flex flex-col gap-2 relative overflow-hidden">
+<div class="absolute right-0 top-0 w-16 h-16 bg-teal-green/5 rounded-bl-full"></div>
+<h3 class="text-label-muted font-label-muted text-on-surface-variant uppercase tracking-wider">Total Unrealised Gain</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-teal-green text-[20px] font-bold">arrow_upward</span>
+<div class="text-display-data font-display-data text-teal-green">+₹3,95,680.50</div>
+</div>
+</div>
+<!-- As-Of Date Summary -->
+<div class="bg-surface rounded-xl card-padding hairline-border card-shadow flex flex-col gap-2 justify-center items-start">
+<h3 class="text-label-muted font-label-muted text-on-surface-variant uppercase tracking-wider">Last Sync</h3>
+<div class="text-headline-md font-headline-md text-on-surface mt-1">Oct 24, 2023</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-amber-banner-text inline-block"></span>
+                        Delayed pricing active
+                    </div>
+</div>
+</div>
+<!-- Main Split Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column (Main Content) -->
+<div class="lg:col-span-8 flex flex-col gap-8">
+<!-- Portfolio Trend Line Chart -->
+<div class="bg-surface rounded-xl p-card-padding hairline-border card-shadow flex flex-col h-[320px]">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-headline-md font-headline-md text-primary">Performance Trend</h2>
+<div class="flex gap-2">
+<button class="px-3 py-1 rounded bg-surface-container-low text-body-sm font-medium border border-outline-variant">1M</button>
+<button class="px-3 py-1 rounded bg-primary text-on-primary text-body-sm font-medium">YTD</button>
+<button class="px-3 py-1 rounded bg-surface-container-low text-body-sm font-medium border border-outline-variant">1Y</button>
+</div>
+</div>
+<div class="flex-1 w-full relative">
+<!-- SVG Chart Representation -->
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 800 200">
+<!-- Grid lines -->
+<line stroke="#E4EBF1" stroke-dasharray="4" stroke-width="1" x1="0" x2="800" y1="50" y2="50"></line>
+<line stroke="#E4EBF1" stroke-dasharray="4" stroke-width="1" x1="0" x2="800" y1="100" y2="100"></line>
+<line stroke="#E4EBF1" stroke-dasharray="4" stroke-width="1" x1="0" x2="800" y1="150" y2="150"></line>
+<!-- Gradient Fill -->
+<defs>
+<lineargradient id="trendGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#004851" stop-opacity="0.1"></stop>
+<stop offset="100%" stop-color="#004851" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,180 L100,160 L200,170 L300,130 L400,140 L500,90 L600,110 L700,60 L800,30 L800,200 L0,200 Z" fill="url(#trendGradient)"></path>
+<!-- Trend Line -->
+<path d="M0,180 L100,160 L200,170 L300,130 L400,140 L500,90 L600,110 L700,60 L800,30" fill="none" stroke="#004851" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+<!-- Current Point -->
+<circle cx="800" cy="30" fill="#ffffff" r="6" stroke="#004851" stroke-width="2"></circle>
+</svg>
+</div>
+</div>
+<!-- Holdings Grid -->
+<div class="bg-surface rounded-xl hairline-border card-shadow overflow-hidden flex flex-col">
+<div class="p-card-padding border-b border-surface-container-high flex justify-between items-center bg-surface-bright">
+<h2 class="text-headline-md font-headline-md text-primary">Holdings</h2>
+<button class="flex items-center gap-1 text-primary text-body-sm font-medium hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                                Filter
+                            </button>
+</div>
+<!-- Data Table Header -->
+<div class="grid grid-cols-12 gap-4 px-6 py-3 bg-surface-container-low text-label-muted font-label-muted text-on-surface-variant uppercase tracking-wider border-b border-surface-container-high">
+<div class="col-span-5">Asset</div>
+<div class="col-span-2 text-right">Qty</div>
+<div class="col-span-2 text-right">Avg Cost</div>
+<div class="col-span-3 text-right">Current Value / P&amp;L</div>
+</div>
+<div class="flex flex-col">
+<!-- Group: Equity -->
+<div class="px-6 py-2 bg-surface-container-lowest text-label-muted font-label-muted text-primary uppercase font-bold border-b border-surface-container-high">
+                                Equity
+                            </div>
+<!-- Row 1: Reliance -->
+<div class="grid grid-cols-12 gap-4 px-6 py-4 items-center border-b border-surface-container-high hover:bg-surface-bright transition-colors min-h-[64px]">
+<div class="col-span-5 flex flex-col">
+<span class="text-body-sm font-body-sm font-medium text-on-surface">Reliance Industries</span>
+<span class="text-label-muted font-label-muted text-on-surface-variant">ISIN: INE002A01018</span>
+</div>
+<div class="col-span-2 text-right text-body-sm font-body-sm">150</div>
+<div class="col-span-2 text-right text-body-sm font-body-sm">₹2,450.00</div>
+<div class="col-span-3 flex flex-col items-end">
+<span class="text-body-sm font-body-sm font-medium text-on-surface">₹3,75,000.00</span>
+<span class="text-label-muted font-label-muted text-teal-green flex items-center">
+<span class="material-symbols-outlined text-[12px]">arrow_upward</span> +3.1%
+                                    </span>
+</div>
+</div>
+<!-- Row 2: TCS -->
+<div class="grid grid-cols-12 gap-4 px-6 py-4 items-center border-b border-surface-container-high hover:bg-surface-bright transition-colors min-h-[64px]">
+<div class="col-span-5 flex flex-col">
+<span class="text-body-sm font-body-sm font-medium text-on-surface">Tata Consultancy Services</span>
+<span class="text-label-muted font-label-muted text-on-surface-variant">TCS</span>
+</div>
+<div class="col-span-2 text-right text-body-sm font-body-sm">100</div>
+<div class="col-span-2 text-right text-body-sm font-body-sm">₹3,200.00</div>
+<div class="col-span-3 flex flex-col items-end">
+<span class="text-body-sm font-body-sm font-medium text-on-surface">₹3,45,000.00</span>
+<span class="text-label-muted font-label-muted text-teal-green flex items-center">
+<span class="material-symbols-outlined text-[12px]">arrow_upward</span> +7.8%
+                                    </span>
+</div>
+</div>
+<!-- Row 3: HDFC Bank -->
+<div class="grid grid-cols-12 gap-4 px-6 py-4 items-center border-b border-surface-container-high hover:bg-surface-bright transition-colors min-h-[64px]">
+<div class="col-span-5 flex flex-col">
+<span class="text-body-sm font-body-sm font-medium text-on-surface">HDFC Bank</span>
+<span class="text-label-muted font-label-muted text-on-surface-variant">HDFCBANK</span>
+</div>
+<div class="col-span-2 text-right text-body-sm font-body-sm">250</div>
+<div class="col-span-2 text-right text-body-sm font-body-sm">₹1,550.00</div>
+<div class="col-span-3 flex flex-col items-end">
+<span class="text-body-sm font-body-sm font-medium text-on-surface">₹3,80,000.00</span>
+<span class="text-label-muted font-label-muted text-teal-green flex items-center">
+<span class="material-symbols-outlined text-[12px]">arrow_upward</span> +1.2%
+                                    </span>
+</div>
+</div>
+<!-- Row 4: Infosys (Price Unavailable) -->
+<div class="grid grid-cols-12 gap-4 px-6 py-4 items-center border-b border-surface-container-high hover:bg-surface-bright transition-colors min-h-[64px] bg-surface-container-lowest/50">
+<div class="col-span-5 flex flex-col">
+<span class="text-body-sm font-body-sm font-medium text-on-surface">Infosys</span>
+<span class="text-label-muted font-label-muted text-on-surface-variant">INFY</span>
+</div>
+<div class="col-span-2 text-right text-body-sm font-body-sm">200</div>
+<div class="col-span-2 text-right text-body-sm font-body-sm">₹1,400.00</div>
+<div class="col-span-3 flex flex-col items-end">
+<span class="text-body-sm font-body-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">help</span>
+                                        Price Unavailable
+                                    </span>
+<span class="text-label-muted font-label-muted text-outline">--</span>
+</div>
+</div>
+<!-- Row 5: ITC (Losing Position) -->
+<div class="grid grid-cols-12 gap-4 px-6 py-4 items-center border-b border-surface-container-high hover:bg-surface-bright transition-colors min-h-[64px]">
+<div class="col-span-5 flex flex-col">
+<span class="text-body-sm font-body-sm font-medium text-on-surface">ITC Ltd</span>
+<span class="text-label-muted font-label-muted text-on-surface-variant">ITC</span>
+</div>
+<div class="col-span-2 text-right text-body-sm font-body-sm">500</div>
+<div class="col-span-2 text-right text-body-sm font-body-sm">₹450.00</div>
+<div class="col-span-3 flex flex-col items-end">
+<span class="text-body-sm font-body-sm font-medium text-on-surface">₹2,15,000.00</span>
+<span class="text-label-muted font-label-muted text-secondary flex items-center">
+<span class="material-symbols-outlined text-[12px]">arrow_downward</span> −4.4%
+                                    </span>
+</div>
+</div>
+<!-- Group: ETF -->
+<div class="px-6 py-2 bg-surface-container-lowest text-label-muted font-label-muted text-primary uppercase font-bold border-y border-surface-container-high mt-2">
+                                ETF
+                            </div>
+<!-- Row 6: Nippon ETF -->
+<div class="grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-surface-bright transition-colors min-h-[64px]">
+<div class="col-span-5 flex flex-col">
+<span class="text-body-sm font-body-sm font-medium text-on-surface">Nippon India ETF Nifty BeES</span>
+<span class="text-label-muted font-label-muted text-on-surface-variant">NIFTYBEES</span>
+</div>
+<div class="col-span-2 text-right text-body-sm font-body-sm">1000</div>
+<div class="col-span-2 text-right text-body-sm font-body-sm">₹200.00</div>
+<div class="col-span-3 flex flex-col items-end">
+<span class="text-body-sm font-body-sm font-medium text-on-surface">₹2,10,000.00</span>
+<span class="text-label-muted font-label-muted text-teal-green flex items-center">
+<span class="material-symbols-outlined text-[12px]">arrow_upward</span> +5.0%
+                                    </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Actions -->
+<div class="flex justify-end pt-4">
+<button class="flex items-center gap-2 px-4 py-2 border hairline-border rounded-lg text-primary bg-surface hover:bg-surface-container-low transition-colors text-body-sm font-medium shadow-sm">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                            Export CSV
+                        </button>
+</div>
+</div>
+<!-- Right Column (Analytics) -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<!-- Asset Allocation Donut -->
+<div class="bg-surface rounded-xl p-card-padding hairline-border card-shadow flex flex-col gap-6">
+<h2 class="text-headline-md font-headline-md text-primary">Asset Allocation</h2>
+<div class="flex justify-center relative items-center h-[200px]">
+<!-- SVG Donut Chart -->
+<svg class="w-48 h-48 transform -rotate-90" viewbox="0 0 36 36">
+<!-- Background Circle -->
+<path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#F2F6F9" stroke-width="4"></path>
+<!-- Equity (60%) -->
+<path class="donut-segment-1" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#004851" stroke-width="4"></path>
+<!-- ETF (25%) -->
+<path class="donut-segment-2" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#8fd1dc" stroke-width="4"></path>
+<!-- Cash/Other (15%) -->
+<path class="donut-segment-3" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#bfc8ca" stroke-width="4"></path>
+</svg>
+<!-- Center Text -->
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-label-muted font-label-muted text-on-surface-variant">Equity</span>
+<span class="text-headline-md font-headline-md text-primary font-bold">60%</span>
+</div>
+</div>
+<!-- Legend -->
+<div class="flex flex-col gap-2 mt-2">
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<div class="flex items-center gap-2"><div class="w-3 h-3 rounded-sm bg-primary"></div><span>Equity</span></div>
+<span class="font-medium text-on-surface">₹13,47,408</span>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<div class="flex items-center gap-2"><div class="w-3 h-3 rounded-sm bg-inverse-primary"></div><span>ETF</span></div>
+<span class="font-medium text-on-surface">₹5,61,420</span>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<div class="flex items-center gap-2"><div class="w-3 h-3 rounded-sm bg-outline-variant"></div><span>Cash</span></div>
+<span class="font-medium text-on-surface">₹3,36,852</span>
+</div>
+</div>
+</div>
+<!-- Sector Allocation -->
+<div class="bg-surface rounded-xl p-card-padding hairline-border card-shadow flex flex-col gap-4">
+<h2 class="text-headline-md font-headline-md text-primary mb-2">Sector Weighting</h2>
+<!-- IT -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between text-label-muted font-label-muted">
+<span>IT</span>
+<span class="text-on-surface-variant">35%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 35%"></div>
+</div>
+</div>
+<!-- Financial Services -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between text-label-muted font-label-muted">
+<span>Financial Services</span>
+<span class="text-on-surface-variant">28%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full opacity-80" style="width: 28%"></div>
+</div>
+</div>
+<!-- Energy -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between text-label-muted font-label-muted">
+<span>Energy</span>
+<span class="text-on-surface-variant">20%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full opacity-60" style="width: 20%"></div>
+</div>
+</div>
+<!-- FMCG -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between text-label-muted font-label-muted">
+<span>FMCG</span>
+<span class="text-on-surface-variant">12%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full opacity-40" style="width: 12%"></div>
+</div>
+</div>
+<!-- Unclassified -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between text-label-muted font-label-muted text-outline">
+<span>Unclassified</span>
+<span>5%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-outline-variant h-full rounded-full" style="width: 5%"></div>
+</div>
+</div>
+</div>
+<!-- Top Movers Mini-List -->
+<div class="bg-surface rounded-xl p-card-padding hairline-border card-shadow flex flex-col gap-4">
+<div class="flex justify-between items-center mb-2">
+<h2 class="text-headline-md font-headline-md text-primary">Day Movers</h2>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex justify-between items-center">
+<span class="text-body-sm font-body-sm font-medium">TCS</span>
+<span class="text-body-sm font-body-sm text-teal-green flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">arrow_upward</span> +2.4%</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-body-sm font-body-sm font-medium">Reliance</span>
+<span class="text-body-sm font-body-sm text-teal-green flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">arrow_upward</span> +1.8%</span>
+</div>
+<div class="h-px w-full bg-surface-container-high my-1"></div>
+<div class="flex justify-between items-center">
+<span class="text-body-sm font-body-sm font-medium">ITC Ltd</span>
+<span class="text-body-sm font-body-sm text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">arrow_downward</span> -1.2%</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-body-sm font-body-sm font-medium">HDFC Bank</span>
+<span class="text-body-sm font-body-sm text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">arrow_downward</span> -0.5%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

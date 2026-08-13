@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Session Expiry Warning Modal - PortGate R1</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#b12b31",
+                        "on-tertiary-fixed-variant": "#693b15",
+                        "primary": "#004851",
+                        "outline": "#6f797a",
+                        "surface-container": "#eceeef",
+                        "on-primary-container": "#97dae5",
+                        "inverse-primary": "#8fd1dc",
+                        "surface-variant": "#e1e3e3",
+                        "secondary-container": "#fc6262",
+                        "surface-bright": "#f8fafa",
+                        "surface-dim": "#d8dadb",
+                        "on-surface-variant": "#3f484a",
+                        "primary-fixed-dim": "#8fd1dc",
+                        "secondary-fixed": "#ffdad7",
+                        "surface-container-highest": "#e1e3e3",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#abedf9",
+                        "on-primary-fixed-variant": "#004f58",
+                        "on-tertiary-container": "#ffc298",
+                        "on-secondary-container": "#65000d",
+                        "tertiary": "#623510",
+                        "on-secondary-fixed": "#410005",
+                        "on-tertiary-fixed": "#301400",
+                        "surface": "#f8fafa",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdcc5",
+                        "inverse-surface": "#2e3132",
+                        "secondary-fixed-dim": "#ffb3af",
+                        "tertiary-container": "#7e4c25",
+                        "surface-container-high": "#e6e8e9",
+                        "background": "#f8fafa",
+                        "inverse-on-surface": "#eff1f1",
+                        "error": "#ba1a1a",
+                        "on-background": "#191c1d",
+                        "on-secondary-fixed-variant": "#8f0e1c",
+                        "on-surface": "#191c1d",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#fcb888",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#15616b",
+                        "outline-variant": "#bfc8ca",
+                        "surface-container-low": "#f2f4f4",
+                        "surface-tint": "#1f6771",
+                        "on-primary-fixed": "#001f24",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-desktop": "40px",
+                        "base": "8px",
+                        "card-padding": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "display-data-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-muted": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display-data": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-data-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-muted": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-data": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background h-screen w-screen overflow-hidden flex items-center justify-center relative font-body-lg text-body-lg">
+<!-- Background Content (Blurred) -->
+<div class="absolute inset-0 w-full h-full bg-surface-container-low opacity-50 blur-sm pointer-events-none" data-alt="A blurred, professional financial dashboard background with subtle charts and calm deep teal and light gray tones. The overall feeling is secure, modern, and trustworthy, suitable for a banking or wealth management interface in light mode." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBDzLbf44CCfo4h0tY5jYxFeB0nBDFjNEWz8nwc21kLnhN3JtjzLzNCVqgeVzSHkDi0dAKotX_1jUAezEjPYc7QLA5L8fPLZzfM3xY6bUPV5VksUNRn_KsSBSCIUxYRW2-GY8lJ_xfOxS7i8nwMxb-d1oSAjl5lYakuU__iOEO_A_fNxmyxe5xez2QZR_HTJ32jnPPeAYTUCpVrkYystz3GCoX9lGQjePDkde6SnWMZYQmSLya811yG')"></div>
+<!-- Modal Overlay -->
+<div class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-sm z-50 flex items-center justify-center p-margin-mobile">
+<!-- Modal Card -->
+<div class="bg-surface rounded-xl shadow-[0px_4px_12px_rgba(21,97,107,0.04)] border border-surface-variant w-full max-w-[440px] p-card-padding flex flex-col gap-gutter relative overflow-hidden">
+<!-- Top decorative accent -->
+<div class="absolute top-0 left-0 w-full h-1 bg-secondary"></div>
+<!-- Header -->
+<div class="flex flex-col gap-base mt-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-error-container/20 flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="timer" style="font-variation-settings: 'FILL' 1;">timer</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Session Expiring Soon</h2>
+</div>
+</div>
+<!-- Content -->
+<div class="flex flex-col gap-4 text-center items-center py-4">
+<p class="font-body-lg text-body-lg text-on-surface-variant">Your session will expire in <span class="font-bold text-on-surface">30 seconds</span> due to inactivity.</p>
+<!-- Countdown Visual -->
+<div class="relative w-32 h-32 flex items-center justify-center my-2">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<!-- Background Circle -->
+<circle cx="50" cy="50" fill="none" r="45" stroke="#E4EBF1" stroke-width="4"></circle>
+<!-- Progress Circle (Animated via JS) -->
+<circle class="transition-all duration-1000 ease-linear" cx="50" cy="50" fill="none" id="countdown-ring" r="45" stroke="#004851" stroke-dasharray="283" stroke-dashoffset="0" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-display-data text-display-data text-primary" id="countdown-text">30</span>
+<span class="font-label-muted text-label-muted text-on-surface-variant uppercase">Seconds</span>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col gap-3 mt-2 w-full sm:flex-row-reverse sm:justify-between">
+<button class="bg-primary text-on-primary font-body-sm text-body-sm py-3 px-6 rounded-DEFAULT hover:bg-primary/90 transition-colors shadow-sm shadow-primary/10 flex-1 flex justify-center items-center gap-2">
+                    Stay signed in
+                </button>
+<button class="bg-transparent border border-outline-variant text-on-surface-variant font-body-sm text-body-sm py-3 px-6 rounded-DEFAULT hover:bg-surface-container transition-colors flex-1 flex justify-center items-center gap-2">
+                    Log out
+                </button>
+</div>
+</div>
+</div>
+<script>
+        // Simple countdown logic for visual demonstration
+        let timeLeft = 30;
+        const totalTime = 30;
+        const radius = 45;
+        const circumference = 2 * Math.PI * radius; // ~283
+
+        const countdownRing = document.getElementById('countdown-ring');
+        const countdownText = document.getElementById('countdown-text');
+
+        const timer = setInterval(() => {
+            timeLeft--;
+            if (timeLeft >= 0) {
+                // Update text
+                countdownText.textContent = timeLeft;
+                
+                // Update ring (offset increases as time decreases)
+                const offset = circumference - (timeLeft / totalTime) * circumference;
+                countdownRing.style.strokeDashoffset = offset;
+
+                // Optional: Change color if critically low (e.g., < 10s)
+                if(timeLeft <= 10) {
+                     countdownRing.style.stroke = '#b12b31'; // secondary/crimson color
+                     countdownText.classList.replace('text-primary', 'text-secondary');
+                }
+            } else {
+                clearInterval(timer);
+                countdownText.textContent = "0";
+                // Handle actual logout logic here
+            }
+        }, 1000);
+    </script>
+</body></html>

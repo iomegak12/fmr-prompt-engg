@@ -1,0 +1,15 @@
+apiVersion: 1
+
+providers:
+  - name: PortGate
+    orgId: 1
+    folder: PortGate
+    type: file
+    disableDeletion: false
+    # Dashboards are provisioned from disk. Editing in the UI is possible but
+    # is overwritten on restart — the JSON in ops/ is the source of truth.
+    allowUiUpdates: false
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/dashboards
+      foldersFromFilesStructure: false
