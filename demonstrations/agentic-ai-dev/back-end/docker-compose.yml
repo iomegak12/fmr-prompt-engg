@@ -1,0 +1,60 @@
+# ===========================================================================
+# FMR Enterprise Agent API
+#
+#   docker compose -f back-end/docker-compose.yml up -d --build
+#
+#   Swagger    http://localhost:9890/docs
+#   Health     http://localhost:9890/health
+#
+# The FMR MCP server and the OTel collector both run on the host, so the
+# container reaches them through host.docker.internal.
+# ===========================================================================
+
+name: fmr-agent-api
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fmr-agent-api:1.0.0
+    container_name: fmr-agent-api
+    env_file:
+      - .env
+    environment:
+      # These override .env so the same file works on the host and in a container.
+      HOST: 0.0.0.0
+      PORT: 9890
+      APP_DB: /srv/state/app.sqlite
+      CHECKPOINT_DB: /srv/state/checkpoints.sqlite
+      CHROMA_PERSIST_DIR: /srv/state/chroma_db
+      MF_DOCS_DIR: /srv/data/mf_documents
+      FMR_MCP_URL: http://host.docker.internal:8005/mcp
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://host.docker.internal:4318
+      # Containers have no TTY worth colouring; emit JSON for the log collector.
+      LOG_RICH: "false"
+    ports:
+      - "9890:9890"
+    volumes:
+      # Source documents come from the host, read-only - the container never
+      # writes to them.
+      - ../data/mf_documents:/srv/data/mf_documents:ro
+      # Databases and the vector index live on a named volume. SQLite over a
+      # Windows/macOS bind mount raises "disk I/O error" because file locking
+      # and WAL journalling do not survive the Docker filesystem bridge.
+      - fmr-state:/srv/state
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    # Give the agent time to connect to MCP and open Chroma before draining.
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9890/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+
+volumes:
+  fmr-state:
+    name: fmr-agent-state

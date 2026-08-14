@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FMR Enterprise Agent</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="logo" aria-hidden="true">FMR</div>
+        <span class="title">Enterprise Agent</span>
+        <span id="env-badge" class="env">—</span>
+
+        <span class="spacer"></span>
+
+        <span id="health" class="health">
+          <span class="dot"></span>
+          <span class="label">…</span>
+        </span>
+        <span id="user-label" class="user"></span>
+        <button id="toggle-detail" class="btn btn-sm" type="button" title="Toggle turn detail">
+          Detail
+        </button>
+        <button id="logout" class="btn btn-sm" type="button">Sign out</button>
+      </header>
+
+      <div id="workspace" class="workspace">
+        <!-- ------------------------------------------------ conversations -->
+        <aside class="sidebar">
+          <div class="sidebar-head">
+            <div class="sidebar-title">
+              <h2>Conversations</h2>
+              <span id="conv-count" class="count"></span>
+            </div>
+            <button id="new-conv" class="btn btn-sm btn-block" type="button">
+              + New conversation
+            </button>
+          </div>
+          <div id="conv-list" class="conv-list"></div>
+        </aside>
+
+        <!-- --------------------------------------------------------- chat -->
+        <main class="chat">
+          <div id="thread" class="thread"></div>
+
+          <div class="composer">
+            <div id="starters" class="starters"></div>
+            <div class="composer-row">
+              <textarea
+                id="input"
+                rows="1"
+                placeholder="Ask about mutual funds, weather, the time, or your tickets…"
+                aria-label="Message"
+              ></textarea>
+              <button id="send" class="btn btn-primary" type="button">Send</button>
+              <button id="stop" class="btn btn-reject" type="button" hidden>Stop</button>
+            </div>
+            <div class="composer-bar">
+              <label class="switch">
+                <input id="stream-toggle" type="checkbox" checked />
+                <span>Stream response</span>
+              </label>
+              <span>Enter to send · Shift + Enter for a new line</span>
+            </div>
+          </div>
+        </main>
+
+        <!-- ------------------------------------------------- turn detail -->
+        <aside class="detail">
+          <div class="detail-head">
+            <h2>Turn detail</h2>
+            <button id="close-detail" class="btn btn-sm" type="button">Hide</button>
+          </div>
+          <div id="detail-body" class="detail-body">
+            <p class="empty-note">Select an assistant message to inspect the turn.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

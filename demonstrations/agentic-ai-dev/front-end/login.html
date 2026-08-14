@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign in · FMR Enterprise Agent</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="login-page">
+    <main class="login-card">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">FMR</div>
+        <h1>Enterprise Agent</h1>
+        <p>Mutual fund research &amp; developer ticketing</p>
+      </div>
+
+      <div id="alert" class="alert alert-error" role="alert" hidden></div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            placeholder="you@fmr.example.com"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="••••••••••"
+            required
+          />
+        </div>
+
+        <button id="submit" class="btn btn-primary btn-block" type="submit">Sign in</button>
+      </form>
+
+      <div class="divider">Demo accounts</div>
+
+      <div id="demo-users" class="demo-grid"></div>
+
+      <p class="hint">
+        Click an account to fill the form. Shared password:
+        <code id="demo-password"></code>
+      </p>
+
+      <div class="login-footer">
+        <span id="health" class="health">
+          <span class="dot"></span>
+          <span class="label">Checking API…</span>
+        </span>
+      </div>
+    </main>
+
+    <script type="module" src="js/login.js"></script>
+  </body>
+</html>

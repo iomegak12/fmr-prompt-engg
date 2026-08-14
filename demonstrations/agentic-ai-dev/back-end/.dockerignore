@@ -1,0 +1,31 @@
+# --- virtualenvs & caches -------------------------------------------------
+.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- secrets --------------------------------------------------------------
+.env
+!.env.example
+
+# --- data is mounted at runtime, never baked into the image ---------------
+data/
+../data/
+
+# --- not part of the service ---------------------------------------------
+../experiments/
+../front-end/
+../ops/
+../docs/
+*.ipynb
+.ipynb_checkpoints/
+
+# --- vcs / tooling --------------------------------------------------------
+.git/
+.gitignore
+.dockerignore
+Dockerfile
+docker-compose.yml
+README.md

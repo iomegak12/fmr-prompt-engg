@@ -1,0 +1,6 @@
+{
+  "apiBaseUrl": "/api/v1",
+  "environmentLabel": "development",
+  "serviceName": "PortGate R1",
+  "idleWarningSeconds": 30
+}

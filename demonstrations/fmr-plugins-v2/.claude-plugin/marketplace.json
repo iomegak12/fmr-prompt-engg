@@ -1,0 +1,31 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "fmr-plugin-v2",
+  "owner": {
+    "name": "iomegak12",
+    "email": "jd.ramkumar@gmail.com",
+    "url": "https://github.com/iomegak12"
+  },
+  "metadata": {
+    "description": "Node.js/Express code-quality and security review tooling for Claude Code.",
+    "version": "0.1.0",
+    "homepage": "https://github.com/iomegak12/fmr-plugin-v2",
+    "repository": "https://github.com/iomegak12/fmr-plugin-v2"
+  },
+  "plugins": [
+    {
+      "name": "fmr-plugin-v2",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "Node.js/Express code-quality and security review. Runs a 26-item quality checklist and a 68-item OWASP-aligned Express vulnerability audit on demand or advisorily on every commit, and files MEDIUM/HIGH findings as tickets on an FMR Developer Ticket Management MCP server.",
+      "category": "security",
+      "keywords": ["nodejs", "express", "code-review", "security", "owasp", "mcp"],
+      "author": {
+        "name": "iomegak12",
+        "email": "jd.ramkumar@gmail.com"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/iomegak12/fmr-plugin-v2"
+    }
+  ]
+}

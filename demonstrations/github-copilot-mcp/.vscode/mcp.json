@@ -1,0 +1,9 @@
+{
+	"servers": {
+		"fmr-dtm": {
+			"url": "http://localhost:8005/mcp",
+			"type": "http"
+		}
+	},
+	"inputs": []
+}

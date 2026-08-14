@@ -1,0 +1,9 @@
+{
+  "//": "Dev-server proxy. Mirrors what nginx.conf does in the container, so a developer running `npm start` hits the same same-origin /api/v1 path the browser sees in Docker — and no CORS configuration is ever needed on the backend.",
+  "/api": {
+    "target": "http://localhost:8787",
+    "secure": false,
+    "changeOrigin": false,
+    "logLevel": "debug"
+  }
+}

@@ -33,6 +33,51 @@ groups:
             system_state.freshness is STALE. The previous successful load is
             still being served and the stale banner is visible to customers.
 
+      # The most recent run FAILED. Distinct from BatchDidNotRun above, which
+      # fires when nothing ran at all — a corrupt file that is rejected on time
+      # produces a run, so the watchdog stays quiet while the data goes stale.
+      - alert: BatchRunFailed
+        expr: >-
+          max(batch_last_run_timestamp_seconds{status="FAILED"})
+          >
+          max(batch_last_run_timestamp_seconds{status="SUCCESS"})
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: The most recent batch run failed
+          description: >-
+            The latest run ended FAILED and the previous successful load is
+            still being served (BRD DR-04). See data_quality_log for the rule
+            that rejected the file, and data/reject/ for the file itself.
+
+      # A FATAL finding means a file was rejected. Surfaced separately from the
+      # run status so Operations can see WHICH rule fired without opening a
+      # database session.
+      - alert: DataQualityRejection
+        expr: sum(batch_data_quality_findings{severity="ERROR"}) > 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: The last batch run recorded a file rejection
+          description: >-
+            {{ $value }} FATAL finding(s) in the most recent run.
+
+      # WARN findings do not stop the load; a sustained rise usually means the
+      # security master has fallen behind the holdings feed.
+      - alert: DataQualityWarningsElevated
+        expr: sum(batch_data_quality_findings{severity="WARN"}) > 10
+        for: 30m
+        labels:
+          severity: warning
+        annotations:
+          summary: More than 10 data-quality warnings in the last batch run
+          description: >-
+            Records were skipped or flagged but the load proceeded. Most often
+            an ISIN absent from the security master (VR-15) or a missing price
+            (BR-12), both of which reduce what the customer can see.
+
   - name: portgate-api
     interval: 30s
     rules:
@@ -70,3 +115,18 @@ groups:
           description: >-
             A handler returned a payload the contract does not declare. This is
             the drift HLD RSK-11 warns about. Fix before it reaches UAT.
+
+      # 100 requests per IP per minute is generous for one customer on one
+      # screen (decision D-03). Sustained rejections mean either a
+      # misconfigured proxy collapsing every client onto one address, or abuse.
+      - alert: RateLimitRejectionsSustained
+        expr: sum(rate(rate_limit_rejections_total[5m])) > 0.5
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: Requests are being rate limited continuously
+          description: >-
+            If X-Forwarded-For is not reaching the API, every customer shares
+            one bucket and the 100/min limit becomes a global cap. Check the
+            NGINX proxy headers before assuming abuse.

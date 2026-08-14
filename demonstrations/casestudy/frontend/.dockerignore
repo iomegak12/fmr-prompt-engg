@@ -1,0 +1,26 @@
+# Build context hygiene. Everything here either bloats the context, leaks a
+# secret, or invalidates the layer cache on every edit.
+
+node_modules
+npm-debug.log*
+dist
+.angular
+coverage
+
+# Secrets. `.env` must never enter an image — configuration arrives from the
+# environment at run time via docker-entrypoint.sh.
+.env
+.env.*
+
+# Test and tooling assets have no role at run time
+tsconfig.spec.json
+karma.conf.js
+proxy.conf.json
+**/*.spec.ts
+
+# VCS and editor
+.git
+.gitignore
+.vscode
+.idea
+*.md

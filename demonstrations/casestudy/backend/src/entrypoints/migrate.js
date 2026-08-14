@@ -41,7 +41,9 @@ let exitCode = 0;
 
 try {
   const applied = await runner({
-    dbClient: getPool(),
+    // node-pg-migrate types this as ClientBase, but a Pool is accepted and is
+    // what lets the runner take its advisory lock on a dedicated connection.
+    dbClient: /** @type {any} */ (getPool()),
     dir: migrationsDir,
     direction,
     // Plain SQL up/down files, compatible with the expand-contract rule in

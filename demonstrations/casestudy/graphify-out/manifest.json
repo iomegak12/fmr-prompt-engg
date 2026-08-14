@@ -1,0 +1,772 @@
+{
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\.claude\\settings.json": {
+    "mtime": 1786684680.7800417,
+    "ast_hash": "af5683cedca023035194f9ad92eb0eef",
+    "semantic_hash": "af5683cedca023035194f9ad92eb0eef"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\eslint.config.js": {
+    "mtime": 1786618643.8630433,
+    "ast_hash": "175a65679c6139f241d33a9a0c3c8c27",
+    "semantic_hash": "175a65679c6139f241d33a9a0c3c8c27"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\jsconfig.json": {
+    "mtime": 1786674371.4925814,
+    "ast_hash": "6d72951e8553aea59662e25ff1ce7255",
+    "semantic_hash": "6d72951e8553aea59662e25ff1ce7255"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\main.js": {
+    "mtime": 1786616983.2184057,
+    "ast_hash": "74ba11ad004e8c00d8c9e51f2c6dc0ab",
+    "semantic_hash": "74ba11ad004e8c00d8c9e51f2c6dc0ab"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\migrations\\0001_create_reference_tables.sql": {
+    "mtime": 1786672672.8751123,
+    "ast_hash": "e9ebdcb18ecfe2edfed4881a0c8d0a11",
+    "semantic_hash": "e9ebdcb18ecfe2edfed4881a0c8d0a11"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\migrations\\0002_create_source_tables.sql": {
+    "mtime": 1786672695.3477829,
+    "ast_hash": "62ddb4c3be7818407af9337337c535f3",
+    "semantic_hash": "62ddb4c3be7818407af9337337c535f3"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\migrations\\0003_create_derived_tables.sql": {
+    "mtime": 1786672736.795929,
+    "ast_hash": "86bb8c5de3b8d9d32e4e6f516b3b9cf5",
+    "semantic_hash": "86bb8c5de3b8d9d32e4e6f516b3b9cf5"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\migrations\\0004_create_operational_tables.sql": {
+    "mtime": 1786672766.046783,
+    "ast_hash": "61a441f9d375c6b442ddb193d404c921",
+    "semantic_hash": "61a441f9d375c6b442ddb193d404c921"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\migrations\\0005_seed_pilot_data.sql": {
+    "mtime": 1786672825.7456906,
+    "ast_hash": "2cbce8bf205d0dd9605e70d8f744bdd7",
+    "semantic_hash": "2cbce8bf205d0dd9605e70d8f744bdd7"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\package.json": {
+    "mtime": 1786680811.5895362,
+    "ast_hash": "3d3fd13dfb57def973a0d6c4c6cd4bae",
+    "semantic_hash": "3d3fd13dfb57def973a0d6c4c6cd4bae"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\scripts\\generate-batch-files.js": {
+    "mtime": 1786674473.32291,
+    "ast_hash": "810882fe07ef492948fded88ba110a29",
+    "semantic_hash": "810882fe07ef492948fded88ba110a29"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\scripts\\generate-sample-data.js": {
+    "mtime": 1786674417.8454134,
+    "ast_hash": "fd26b8aa8f95575c7ca9e3ec500920a2",
+    "semantic_hash": "fd26b8aa8f95575c7ca9e3ec500920a2"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\scripts\\lib\\psv.js": {
+    "mtime": 1786674473.321912,
+    "ast_hash": "414eddfdbc04cb0fc538528f609f3da5",
+    "semantic_hash": "414eddfdbc04cb0fc538528f609f3da5"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\scripts\\lib\\synthetic.js": {
+    "mtime": 1786674418.011559,
+    "ast_hash": "0d86da43b436491011caa7b8c27befb1",
+    "semantic_hash": "0d86da43b436491011caa7b8c27befb1"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\scripts\\sync-contract.js": {
+    "mtime": 1786617080.8159235,
+    "ast_hash": "4f19db1b77922d499c6165b679490e1f",
+    "semantic_hash": "4f19db1b77922d499c6165b679490e1f"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\bootstrap\\app.js": {
+    "mtime": 1786681537.9581041,
+    "ast_hash": "bdf9236fc33a0712f4cfc4c79a769c15",
+    "semantic_hash": "bdf9236fc33a0712f4cfc4c79a769c15"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\bootstrap\\banner.js": {
+    "mtime": 1786615787.6518,
+    "ast_hash": "eb1cfe1facf608b9ac5944cd6aa37414",
+    "semantic_hash": "eb1cfe1facf608b9ac5944cd6aa37414"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\bootstrap\\index.js": {
+    "mtime": 1786618993.8879998,
+    "ast_hash": "0ababf4cbd09b34a5ca3ced8dfd1cd8c",
+    "semantic_hash": "0ababf4cbd09b34a5ca3ced8dfd1cd8c"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\bootstrap\\shutdown.js": {
+    "mtime": 1786615810.3956888,
+    "ast_hash": "2019c5e457786ed76daf44f0cd666319",
+    "semantic_hash": "2019c5e457786ed76daf44f0cd666319"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\entrypoints\\batch.js": {
+    "mtime": 1786675088.42378,
+    "ast_hash": "63707017efc7a17592d3e2c4287ad964",
+    "semantic_hash": "63707017efc7a17592d3e2c4287ad964"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\entrypoints\\migrate.js": {
+    "mtime": 1786674371.4954212,
+    "ast_hash": "819b2ed13a3b6f01a7e531fd66f1a8bc",
+    "semantic_hash": "819b2ed13a3b6f01a7e531fd66f1a8bc"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\entrypoints\\serve.js": {
+    "mtime": 1786615949.207616,
+    "ast_hash": "dfc855b1b0a9e4fb9df6c77582d8e3e2",
+    "semantic_hash": "dfc855b1b0a9e4fb9df6c77582d8e3e2"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\modules\\aggregation\\AllocationBuilder.js": {
+    "mtime": 1786674102.8517556,
+    "ast_hash": "4cee7fe87de30c678127120e6deaa0c4",
+    "semantic_hash": "4cee7fe87de30c678127120e6deaa0c4"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\modules\\aggregation\\MoverSelector.js": {
+    "mtime": 1786674124.7114062,
+    "ast_hash": "31e3cfc9d6e62423a3a76da35e8b0c83",
+    "semantic_hash": "31e3cfc9d6e62423a3a76da35e8b0c83"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\modules\\aggregation\\repository.js": {
+    "mtime": 1786675129.405463,
+    "ast_hash": "3bb9fd6654cb5aa48c062d4061b05bdc",
+    "semantic_hash": "3bb9fd6654cb5aa48c062d4061b05bdc"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\modules\\alerting\\index.js": {
+    "mtime": 1786675129.405463,
+    "ast_hash": "399c987495b42de9f5a6692a2dedad21",
+    "semantic_hash": "399c987495b42de9f5a6692a2dedad21"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\modules\\bff\\auth.js": {
+    "mtime": 1786676224.3395562,
+    "ast_hash": "0ea7a29a66676aef705b97e70ba731ff",
+    "semantic_hash": "0ea7a29a66676aef705b97e70ba731ff"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\modules\\bff\\envelope.js": {
+    "mtime": 1786676017.036612,
+    "ast_hash": "d0e2fef11f5fe324955f1adb4a282a38",
+    "semantic_hash": "d0e2fef11f5fe324955f1adb4a282a38"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\modules\\bff\\routes.js": {
+    "mtime": 1786675975.8349576,
+    "ast_hash": "b126c80201d16229d74f55b0fcc0249f",
+    "semantic_hash": "b126c80201d16229d74f55b0fcc0249f"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\modules\\bff\\session.js": {
+    "mtime": 1786676270.1697507,
+    "ast_hash": "5301a4541e9b3e199b3fbfb4be5b3561",
+    "semantic_hash": "5301a4541e9b3e199b3fbfb4be5b3561"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\modules\\bor\\repository.js": {
+    "mtime": 1786675904.856009,
+    "ast_hash": "f86932bfc88ca233a90b34c1a6b90e53",
+    "semantic_hash": "f86932bfc88ca233a90b34c1a6b90e53"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\modules\\bor\\routes.js": {
+    "mtime": 1786675928.4187944,
+    "ast_hash": "78e3c1e8065d343f2e1e9916c9a2428c",
+    "semantic_hash": "78e3c1e8065d343f2e1e9916c9a2428c"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\modules\\freshness\\index.js": {
+    "mtime": 1786675357.872684,
+    "ast_hash": "9cec993a27e9913a9cf75866221770c4",
+    "semantic_hash": "9cec993a27e9913a9cf75866221770c4"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\modules\\ingestion\\BatchRunner.js": {
+    "mtime": 1786681046.4147358,
+    "ast_hash": "a09ecd45b6053352dff795f0ca568be3",
+    "semantic_hash": "a09ecd45b6053352dff795f0ca568be3"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\modules\\ingestion\\FileValidator.js": {
+    "mtime": 1786674764.5054717,
+    "ast_hash": "029b2c327e3398ac23363053158af6cb",
+    "semantic_hash": "029b2c327e3398ac23363053158af6cb"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\modules\\ingestion\\PipeFileParser.js": {
+    "mtime": 1786674701.1969762,
+    "ast_hash": "a420783bacb82650b9688a71ed5d3589",
+    "semantic_hash": "a420783bacb82650b9688a71ed5d3589"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\modules\\ingestion\\repository.js": {
+    "mtime": 1786681610.0662236,
+    "ast_hash": "2d2cbe57a97eb83eeab38b0c8ae864fd",
+    "semantic_hash": "2d2cbe57a97eb83eeab38b0c8ae864fd"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\modules\\lots\\FifoEngine.js": {
+    "mtime": 1786674371.4936187,
+    "ast_hash": "d20a4a2fadfba5649c3820831d1456e3",
+    "semantic_hash": "d20a4a2fadfba5649c3820831d1456e3"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\modules\\lots\\repository.js": {
+    "mtime": 1786675129.405463,
+    "ast_hash": "97cfcf82abef660d9803ecf4f3af89aa",
+    "semantic_hash": "97cfcf82abef660d9803ecf4f3af89aa"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\modules\\securitymaster\\index.js": {
+    "mtime": 1786675129.405463,
+    "ast_hash": "daa2360cd6d591628d6a599f63fc9a37",
+    "semantic_hash": "daa2360cd6d591628d6a599f63fc9a37"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\modules\\snapshot\\index.js": {
+    "mtime": 1786674909.1139016,
+    "ast_hash": "a647ee4d05508ef30716f37f47f78c46",
+    "semantic_hash": "a647ee4d05508ef30716f37f47f78c46"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\modules\\valuation\\ValuationEngine.js": {
+    "mtime": 1786674083.991385,
+    "ast_hash": "11eb4d091205e5e803504baf34aadb0d",
+    "semantic_hash": "11eb4d091205e5e803504baf34aadb0d"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\modules\\valuation\\repository.js": {
+    "mtime": 1786675129.405463,
+    "ast_hash": "d9c568eaba146c44653d4d79a4c08f32",
+    "semantic_hash": "d9c568eaba146c44653d4d79a4c08f32"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\platform\\batch-metrics.js": {
+    "mtime": 1786681817.269864,
+    "ast_hash": "ee03a9461dfd5c512087b17162a404a7",
+    "semantic_hash": "ee03a9461dfd5c512087b17162a404a7"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\platform\\contract.js": {
+    "mtime": 1786675975.8349576,
+    "ast_hash": "2b0594a75a262019f643e33c5e15c381",
+    "semantic_hash": "2b0594a75a262019f643e33c5e15c381"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\platform\\health.js": {
+    "mtime": 1786615851.3326025,
+    "ast_hash": "f86e25ca1e212e14b5b56ca948b6a1eb",
+    "semantic_hash": "f86e25ca1e212e14b5b56ca948b6a1eb"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\platform\\metrics.js": {
+    "mtime": 1786681498.639028,
+    "ast_hash": "6e42c4db871f8f52de0b2d2937b08b60",
+    "semantic_hash": "6e42c4db871f8f52de0b2d2937b08b60"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\platform\\openapi.js": {
+    "mtime": 1786616901.9361956,
+    "ast_hash": "82e61c20fd1796e7ac9c3e882c2cc5a6",
+    "semantic_hash": "82e61c20fd1796e7ac9c3e882c2cc5a6"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\platform\\rate-limit.js": {
+    "mtime": 1786616841.0995164,
+    "ast_hash": "2eabcf6156eb49eb8b24a4956fd42dd7",
+    "semantic_hash": "2eabcf6156eb49eb8b24a4956fd42dd7"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\shared\\config\\index.js": {
+    "mtime": 1786615671.806673,
+    "ast_hash": "a85a7e056bea09236121e3a902d0f084",
+    "semantic_hash": "a85a7e056bea09236121e3a902d0f084"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\shared\\config\\schema.js": {
+    "mtime": 1786673710.5962148,
+    "ast_hash": "b13f2930eea284121d0560cdd2806467",
+    "semantic_hash": "b13f2930eea284121d0560cdd2806467"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\shared\\db\\index.js": {
+    "mtime": 1786618598.251659,
+    "ast_hash": "fe49311283c587108058853f378605df",
+    "semantic_hash": "fe49311283c587108058853f378605df"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\shared\\errors\\index.js": {
+    "mtime": 1786675780.055972,
+    "ast_hash": "9cf8d8ddcd3ad5b9eea0fec775281b8e",
+    "semantic_hash": "9cf8d8ddcd3ad5b9eea0fec775281b8e"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\shared\\http\\middleware.js": {
+    "mtime": 1786676085.286309,
+    "ast_hash": "7b76814f10f1ac178c44040fae00dabd",
+    "semantic_hash": "7b76814f10f1ac178c44040fae00dabd"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\shared\\logging\\index.js": {
+    "mtime": 1786615687.6244206,
+    "ast_hash": "6ec2e5c39b68e108ed0d7fbe870b1e6b",
+    "semantic_hash": "6ec2e5c39b68e108ed0d7fbe870b1e6b"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\shared\\money\\Money.js": {
+    "mtime": 1786674417.6810603,
+    "ast_hash": "970406df1a9c90a45cce146793bef540",
+    "semantic_hash": "970406df1a9c90a45cce146793bef540"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\shared\\money\\format.js": {
+    "mtime": 1786674019.158558,
+    "ast_hash": "7398e2ccb464d18c8f746c704c0d2c31",
+    "semantic_hash": "7398e2ccb464d18c8f746c704c0d2c31"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\shared\\money\\index.js": {
+    "mtime": 1786674019.125262,
+    "ast_hash": "ec5ed23b9cd4d28083d339ec9b603ff1",
+    "semantic_hash": "ec5ed23b9cd4d28083d339ec9b603ff1"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\shared\\telemetry\\index.js": {
+    "mtime": 1786616806.0874,
+    "ast_hash": "d103851a577893c4b0cc8f2706515e07",
+    "semantic_hash": "d103851a577893c4b0cc8f2706515e07"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\tests\\batch\\idempotency.test.js": {
+    "mtime": 1786681566.0185747,
+    "ast_hash": "279dc8dedec05b9744bf0aef4781fd9a",
+    "semantic_hash": "279dc8dedec05b9744bf0aef4781fd9a"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\tests\\integration\\api.test.js": {
+    "mtime": 1786681633.1806104,
+    "ast_hash": "50d3b23574469063253fc74d535cc679",
+    "semantic_hash": "50d3b23574469063253fc74d535cc679"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\tests\\smoke\\rate-limit.check.mjs": {
+    "mtime": 1786617217.6748219,
+    "ast_hash": "6734ff960d10c0c97d8c2a165da9156e",
+    "semantic_hash": "6734ff960d10c0c97d8c2a165da9156e"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\tests\\smoke\\schema.check.mjs": {
+    "mtime": 1786673238.938996,
+    "ast_hash": "a828acd1836139f7f89af4428c8a30c9",
+    "semantic_hash": "a828acd1836139f7f89af4428c8a30c9"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\tests\\smoke\\shutdown.check.mjs": {
+    "mtime": 1786616111.0049453,
+    "ast_hash": "60541778f4ce3cea8677c95aa746b33b",
+    "semantic_hash": "60541778f4ce3cea8677c95aa746b33b"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\tests\\unit\\calculations.test.js": {
+    "mtime": 1786674537.5656283,
+    "ast_hash": "b4bc8a6bb3b7c2a7be1139f1d6ecad59",
+    "semantic_hash": "b4bc8a6bb3b7c2a7be1139f1d6ecad59"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\tests\\unit\\envelope.test.js": {
+    "mtime": 1786680709.409008,
+    "ast_hash": "528b322ef26bc38d1a413114dc05bfa8",
+    "semantic_hash": "528b322ef26bc38d1a413114dc05bfa8"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\tests\\unit\\errors.test.js": {
+    "mtime": 1786680666.5836823,
+    "ast_hash": "5466441bc9913da24a3f87bd2a4cfbae",
+    "semantic_hash": "5466441bc9913da24a3f87bd2a4cfbae"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\tests\\unit\\money.test.js": {
+    "mtime": 1786674157.1610055,
+    "ast_hash": "0faf5937749f00053bb946ea92906831",
+    "semantic_hash": "0faf5937749f00053bb946ea92906831"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\tests\\unit\\validation.test.js": {
+    "mtime": 1786680613.9513826,
+    "ast_hash": "57b94436bb2e9284cfb7749b73db6499",
+    "semantic_hash": "57b94436bb2e9284cfb7749b73db6499"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\vitest.config.js": {
+    "mtime": 1786680811.5835037,
+    "ast_hash": "68fabf62df14c207d9506295d10dad35",
+    "semantic_hash": "68fabf62df14c207d9506295d10dad35"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\vitest.integration.config.js": {
+    "mtime": 1786680811.3464067,
+    "ast_hash": "02a300aea0b0a769232a7576c453290a",
+    "semantic_hash": "02a300aea0b0a769232a7576c453290a"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\.vscode\\extensions.json": {
+    "mtime": 1786676772.392674,
+    "ast_hash": "66fd9e60d4633b6099fe02e06a7075ea",
+    "semantic_hash": "66fd9e60d4633b6099fe02e06a7075ea"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\.vscode\\launch.json": {
+    "mtime": 1786676772.3946795,
+    "ast_hash": "430386a2f03e9d559664c196344c121b",
+    "semantic_hash": "430386a2f03e9d559664c196344c121b"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\.vscode\\tasks.json": {
+    "mtime": 1786676772.3946795,
+    "ast_hash": "d2fc2624d783980be281b4cf0acc2455",
+    "semantic_hash": "d2fc2624d783980be281b4cf0acc2455"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\angular.json": {
+    "mtime": 1786684384.8631203,
+    "ast_hash": "c8a43f37988d165f470cdaa724bfe948",
+    "semantic_hash": "c8a43f37988d165f470cdaa724bfe948"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\docker-entrypoint.sh": {
+    "mtime": 1786678050.865899,
+    "ast_hash": "b7f88a0aeb414d961e8b1745e0dd6408",
+    "semantic_hash": "b7f88a0aeb414d961e8b1745e0dd6408"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\package.json": {
+    "mtime": 1786677973.616081,
+    "ast_hash": "ade9a8ce8b7237560c5dbd53850d2328",
+    "semantic_hash": "ade9a8ce8b7237560c5dbd53850d2328"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\proxy.conf.json": {
+    "mtime": 1786677977.9984639,
+    "ast_hash": "f2d953ee6d4e6770b1261a1158508fa1",
+    "semantic_hash": "f2d953ee6d4e6770b1261a1158508fa1"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\app.component.ts": {
+    "mtime": 1786678550.2471223,
+    "ast_hash": "4e5a0d523a54a52b90a29bd3245a5944",
+    "semantic_hash": "4e5a0d523a54a52b90a29bd3245a5944"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\app.config.ts": {
+    "mtime": 1786677343.4666338,
+    "ast_hash": "95c417b628bf9330da0ca2405f940393",
+    "semantic_hash": "95c417b628bf9330da0ca2405f940393"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\app.routes.ts": {
+    "mtime": 1786677332.2859817,
+    "ast_hash": "74fb8931c7092170e9fcd898ab37d7dc",
+    "semantic_hash": "74fb8931c7092170e9fcd898ab37d7dc"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\core\\api\\models.ts": {
+    "mtime": 1786677007.7470682,
+    "ast_hash": "9639ce0f5108b83a5f4b74a292816cb1",
+    "semantic_hash": "9639ce0f5108b83a5f4b74a292816cb1"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\core\\api\\portgate-api.service.ts": {
+    "mtime": 1786677035.5101666,
+    "ast_hash": "e2ed5f8ce450585f207008d545a3e189",
+    "semantic_hash": "e2ed5f8ce450585f207008d545a3e189"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\core\\auth\\auth.guard.ts": {
+    "mtime": 1786677103.7834299,
+    "ast_hash": "5c2efff92eacbdb1a8c3362d7c459e02",
+    "semantic_hash": "5c2efff92eacbdb1a8c3362d7c459e02"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\core\\auth\\auth.service.ts": {
+    "mtime": 1786679614.0275393,
+    "ast_hash": "48c90e75c0a9630c4713e9f05202de14",
+    "semantic_hash": "48c90e75c0a9630c4713e9f05202de14"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\core\\auth\\idle-timer.service.ts": {
+    "mtime": 1786677095.996985,
+    "ast_hash": "ffcc8430360acab2ebca31ffcacb1745",
+    "semantic_hash": "ffcc8430360acab2ebca31ffcacb1745"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\core\\config\\app-config.service.ts": {
+    "mtime": 1786677022.675267,
+    "ast_hash": "ced3e02ae1a6ba267ac37e0d19991505",
+    "semantic_hash": "ced3e02ae1a6ba267ac37e0d19991505"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\core\\interceptors\\auth401.interceptor.ts": {
+    "mtime": 1786677136.9525814,
+    "ast_hash": "a7b4f722d0d5e3b3f59e66e2c7bdc120",
+    "semantic_hash": "a7b4f722d0d5e3b3f59e66e2c7bdc120"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\core\\interceptors\\trace-id.interceptor.ts": {
+    "mtime": 1786677125.0153344,
+    "ast_hash": "8f83fae14f56fb7b5388141c6af31013",
+    "semantic_hash": "8f83fae14f56fb7b5388141c6af31013"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\core\\state\\portfolio.store.spec.ts": {
+    "mtime": 1786681150.542766,
+    "ast_hash": "3409c5a3769ba518635aa8ff7253afd2",
+    "semantic_hash": "3409c5a3769ba518635aa8ff7253afd2"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\core\\state\\portfolio.store.ts": {
+    "mtime": 1786677058.5156045,
+    "ast_hash": "5701e706de517fba844499ddd5e48926",
+    "semantic_hash": "5701e706de517fba844499ddd5e48926"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\features\\dashboard\\components\\asset-allocation-chart.component.ts": {
+    "mtime": 1786677570.5491939,
+    "ast_hash": "bf4b09b666931a0a270d8650a322266e",
+    "semantic_hash": "bf4b09b666931a0a270d8650a322266e"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\features\\dashboard\\components\\holdings-grid.component.ts": {
+    "mtime": 1786680130.4424527,
+    "ast_hash": "e2ae26d15b40ad633cbd06063a1e0f74",
+    "semantic_hash": "e2ae26d15b40ad633cbd06063a1e0f74"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\features\\dashboard\\components\\insight-column.component.ts": {
+    "mtime": 1786677630.8841248,
+    "ast_hash": "22328544c3e590f80f1f1b5f60733969",
+    "semantic_hash": "22328544c3e590f80f1f1b5f60733969"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\features\\dashboard\\components\\movers-panel.component.ts": {
+    "mtime": 1786677620.9731767,
+    "ast_hash": "46aa94a494836610d1a9f07e08f03e3e",
+    "semantic_hash": "46aa94a494836610d1a9f07e08f03e3e"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\features\\dashboard\\components\\sector-allocation-chart.component.ts": {
+    "mtime": 1786677593.0572228,
+    "ast_hash": "0bd9d69be14594ff4e4145648a736c76",
+    "semantic_hash": "0bd9d69be14594ff4e4145648a736c76"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\features\\dashboard\\components\\summary-band.component.ts": {
+    "mtime": 1786677409.9544222,
+    "ast_hash": "7fa13d1259a0a5252da4bd57661ef50e",
+    "semantic_hash": "7fa13d1259a0a5252da4bd57661ef50e"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\features\\dashboard\\components\\trend-chart.component.ts": {
+    "mtime": 1786677478.5770378,
+    "ast_hash": "6131bdf0aadd629c8ea31bd3a3564bd2",
+    "semantic_hash": "6131bdf0aadd629c8ea31bd3a3564bd2"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\features\\dashboard\\dashboard-page.component.ts": {
+    "mtime": 1786677910.1819582,
+    "ast_hash": "2575b2de4a9c9a5872d81d5b0461ddf3",
+    "semantic_hash": "2575b2de4a9c9a5872d81d5b0461ddf3"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\features\\login\\login-page.component.ts": {
+    "mtime": 1786679629.2610586,
+    "ast_hash": "98255fdc4537c48e685d4931cec44d60",
+    "semantic_hash": "98255fdc4537c48e685d4931cec44d60"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\features\\security-detail\\security-detail-modal.component.ts": {
+    "mtime": 1786678824.2966137,
+    "ast_hash": "87b41c7622807a4df6ac513d9de665c6",
+    "semantic_hash": "87b41c7622807a4df6ac513d9de665c6"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\shared\\components\\empty-state.component.ts": {
+    "mtime": 1786677209.7023776,
+    "ast_hash": "7e564524d599e00b608b5170bbd84af0",
+    "semantic_hash": "7e564524d599e00b608b5170bbd84af0"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\shared\\components\\idle-warning-modal.component.ts": {
+    "mtime": 1786677298.5576644,
+    "ast_hash": "41bd63164ca8b75494c274f4809bf223",
+    "semantic_hash": "41bd63164ca8b75494c274f4809bf223"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\shared\\components\\stale-banner.component.ts": {
+    "mtime": 1786677224.00229,
+    "ast_hash": "ca73ca20d44ec22e786e62d8e1757fbc",
+    "semantic_hash": "ca73ca20d44ec22e786e62d8e1757fbc"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\shared\\components\\value-with-sign.component.spec.ts": {
+    "mtime": 1786681168.3441527,
+    "ast_hash": "ec15cc5b413057cfc07deba6dff8c401",
+    "semantic_hash": "ec15cc5b413057cfc07deba6dff8c401"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\shared\\components\\value-with-sign.component.ts": {
+    "mtime": 1786677199.9493349,
+    "ast_hash": "4016defe6bea1dbfb0047c219d3deb29",
+    "semantic_hash": "4016defe6bea1dbfb0047c219d3deb29"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\shared\\formatting\\format.spec.ts": {
+    "mtime": 1786681330.1439288,
+    "ast_hash": "19f3b1571de9f0786ebe86100946d912",
+    "semantic_hash": "19f3b1571de9f0786ebe86100946d912"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\shared\\formatting\\format.ts": {
+    "mtime": 1786681310.7448199,
+    "ast_hash": "9661e0b3dd0662d9dc77e5da2bc66a39",
+    "semantic_hash": "9661e0b3dd0662d9dc77e5da2bc66a39"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\shared\\formatting\\formatting.pipes.ts": {
+    "mtime": 1786677186.5593717,
+    "ast_hash": "7897b5bc39adc29ba0e363a42ae55de9",
+    "semantic_hash": "7897b5bc39adc29ba0e363a42ae55de9"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\shared\\layout\\sidebar-rail.component.ts": {
+    "mtime": 1786677244.7553515,
+    "ast_hash": "daa1c29a7b916409c4e5f9bccab783ba",
+    "semantic_hash": "daa1c29a7b916409c4e5f9bccab783ba"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\app\\shared\\layout\\top-bar.component.ts": {
+    "mtime": 1786677272.2771268,
+    "ast_hash": "bef993911336c8fb81bf61121c7558e4",
+    "semantic_hash": "bef993911336c8fb81bf61121c7558e4"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\assets\\config.json": {
+    "mtime": 1786677748.8007958,
+    "ast_hash": "c50a5f5d5edbd1f0182725269e83efe1",
+    "semantic_hash": "c50a5f5d5edbd1f0182725269e83efe1"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\main.ts": {
+    "mtime": 1786676772.3946795,
+    "ast_hash": "b5c1d106e573fea21ef1ad9e4360e77a",
+    "semantic_hash": "b5c1d106e573fea21ef1ad9e4360e77a"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\tsconfig.app.json": {
+    "mtime": 1786676772.3906684,
+    "ast_hash": "fee250d2fee37a9598c61876ccae0648",
+    "semantic_hash": "fee250d2fee37a9598c61876ccae0648"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\tsconfig.json": {
+    "mtime": 1786679017.9158325,
+    "ast_hash": "fbaf9c30270ff01ce1d952e203900a31",
+    "semantic_hash": "fbaf9c30270ff01ce1d952e203900a31"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\tsconfig.spec.json": {
+    "mtime": 1786676772.392674,
+    "ast_hash": "b7d323263ce129bc8805819a8bbd0e2a",
+    "semantic_hash": "b7d323263ce129bc8805819a8bbd0e2a"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\ops\\grafana\\dashboards\\portgate-batch-runtime.json": {
+    "mtime": 1786681709.4452002,
+    "ast_hash": "bfc1fdcaa2bf349da323697e63dd9d2d",
+    "semantic_hash": "bfc1fdcaa2bf349da323697e63dd9d2d"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\ops\\grafana\\dashboards\\portgate-rest-api.json": {
+    "mtime": 1786618853.815898,
+    "ast_hash": "571d399df58fea4677871497b650ebaf",
+    "semantic_hash": "571d399df58fea4677871497b650ebaf"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\CHANGELOG.md": {
+    "mtime": 1786602590.0990307,
+    "ast_hash": "5b2ae1ac2981ab7cb091529303e996c0",
+    "semantic_hash": "5b2ae1ac2981ab7cb091529303e996c0"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\CLAUDE.md": {
+    "mtime": 1786684680.7779672,
+    "ast_hash": "8a6643a420fdad6bfb583523bc6cef16",
+    "semantic_hash": "8a6643a420fdad6bfb583523bc6cef16"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\CODE_OF_CONDUCT.md": {
+    "mtime": 1786602537.6019309,
+    "ast_hash": "6b5626419d7cb5d3c421177bdd3afc00",
+    "semantic_hash": "6b5626419d7cb5d3c421177bdd3afc00"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\CONTRIBUTING.md": {
+    "mtime": 1786602493.635106,
+    "ast_hash": "b23a074d785563511789611322894aa9",
+    "semantic_hash": "b23a074d785563511789611322894aa9"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\QUICKSTART.md": {
+    "mtime": 1786683779.8034296,
+    "ast_hash": "0d4900e9295fd6d56c06d440a2d3f5d1",
+    "semantic_hash": "0d4900e9295fd6d56c06d440a2d3f5d1"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\README.md": {
+    "mtime": 1786683788.9445143,
+    "ast_hash": "9f6116e078dc55da5db83176b6e031ed",
+    "semantic_hash": "9f6116e078dc55da5db83176b6e031ed"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\RUNBOOK.md": {
+    "mtime": 1786681970.892903,
+    "ast_hash": "9cee2a5a2c400ec6299057c6e99af2a0",
+    "semantic_hash": "9cee2a5a2c400ec6299057c6e99af2a0"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\SECURITY.md": {
+    "mtime": 1786602517.077782,
+    "ast_hash": "3dbef6f73a46420171dd56aa537d7799",
+    "semantic_hash": "3dbef6f73a46420171dd56aa537d7799"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\TROUBLESHOOTING.md": {
+    "mtime": 1786602570.7624483,
+    "ast_hash": "f97df526b360e3bf84e1883df26a08c3",
+    "semantic_hash": "f97df526b360e3bf84e1883df26a08c3"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\backend\\src\\contracts\\openapi.yaml": {
+    "mtime": 1786616736.335477,
+    "ast_hash": "81fe2d8f67ba6501e0d22b5ebb545af0",
+    "semantic_hash": "81fe2d8f67ba6501e0d22b5ebb545af0"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\docker-compose.yml": {
+    "mtime": 1786679249.2950294,
+    "ast_hash": "0e40b9ee292608eadf0440b07fb08cda",
+    "semantic_hash": "0e40b9ee292608eadf0440b07fb08cda"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\README.md": {
+    "mtime": 1786680238.1855862,
+    "ast_hash": "5c910a2826e49d3e744ba9d03896bf03",
+    "semantic_hash": "5c910a2826e49d3e744ba9d03896bf03"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\frontend\\src\\index.html": {
+    "mtime": 1786677748.7836354,
+    "ast_hash": "da7b74462ed91250c64267725d8bde8a",
+    "semantic_hash": "da7b74462ed91250c64267725d8bde8a"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\ops\\grafana\\provisioning\\dashboards\\portgate.yml": {
+    "mtime": 1786618732.8689258,
+    "ast_hash": "5c376be19d5964c23171ec3e306fd654",
+    "semantic_hash": "5c376be19d5964c23171ec3e306fd654"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\ops\\grafana\\provisioning\\datasources\\prometheus.yml": {
+    "mtime": 1786618732.8345544,
+    "ast_hash": "ba5965657a8c061cb221334786eac9a5",
+    "semantic_hash": "ba5965657a8c061cb221334786eac9a5"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\ops\\otel-collector\\config.yaml": {
+    "mtime": 1786619213.3941472,
+    "ast_hash": "047dd3d55d4928149a91ba23822e6316",
+    "semantic_hash": "047dd3d55d4928149a91ba23822e6316"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\ops\\prometheus\\prometheus.yml": {
+    "mtime": 1786618707.3712232,
+    "ast_hash": "d8844be0cf60697d24a009fd0a87754f",
+    "semantic_hash": "d8844be0cf60697d24a009fd0a87754f"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\ops\\prometheus\\rules\\portgate.yml": {
+    "mtime": 1786681663.1375544,
+    "ast_hash": "dc9fe21c5d0b457fa24583228f7eebf8",
+    "semantic_hash": "dc9fe21c5d0b457fa24583228f7eebf8"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\specifications\\BRD\\BRD_Customer_Portfolio_Holdings_Dashboard_R1.md": {
+    "mtime": 1786534664.0548081,
+    "ast_hash": "3fff565a90446c7bca294a974fd55109",
+    "semantic_hash": "3fff565a90446c7bca294a974fd55109"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\specifications\\HLD\\HLD_Customer_Portfolio_Holdings_Dashboard_R1.md": {
+    "mtime": 1786598697.4930453,
+    "ast_hash": "8220459580724132e8d7f2b2b918ee72",
+    "semantic_hash": "8220459580724132e8d7f2b2b918ee72"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\specifications\\LLD\\LLD_PortGate_Customer_Portfolio_Holdings_Dashboard_R1.md": {
+    "mtime": 1786612423.8509438,
+    "ast_hash": "540408c4d9e68f60f948594141dff472",
+    "semantic_hash": "540408c4d9e68f60f948594141dff472"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\specifications\\LLD\\openapi.yaml": {
+    "mtime": 1786606958.3696392,
+    "ast_hash": "81fe2d8f67ba6501e0d22b5ebb545af0",
+    "semantic_hash": "81fe2d8f67ba6501e0d22b5ebb545af0"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\specifications\\PROMPTS\\UIUX_Design_Brief_PortGate_R1.md": {
+    "mtime": 1786606612.7232711,
+    "ast_hash": "1e9fbac9f4e5f7f3960ba9d19d896808",
+    "semantic_hash": "1e9fbac9f4e5f7f3960ba9d19d896808"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\specifications\\PROMPTS\\UIUX_Short_Prompt_PortGate_R1.md": {
+    "mtime": 1786606093.4775026,
+    "ast_hash": "ea88e619f802bcd8f95cb1c31a1314be",
+    "semantic_hash": "ea88e619f802bcd8f95cb1c31a1314be"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\specifications\\SPECS\\IMPL_PLAN.md": {
+    "mtime": 1786615450.474722,
+    "ast_hash": "4762841222d001476db05fb6cd5b5b8e",
+    "semantic_hash": "4762841222d001476db05fb6cd5b5b8e"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\specifications\\UIUX\\stitch_portgate_r1_dashboard_design\\login_session_expired_state\\code.html": {
+    "mtime": 1786586594.0,
+    "ast_hash": "769ae91bffb8428240524b87dbb2e913",
+    "semantic_hash": "769ae91bffb8428240524b87dbb2e913"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\specifications\\UIUX\\stitch_portgate_r1_dashboard_design\\portfolio_dashboard_desktop\\code.html": {
+    "mtime": 1786586594.0,
+    "ast_hash": "c5f028e66ed6cf9d4f7cbb4a144c42bd",
+    "semantic_hash": "c5f028e66ed6cf9d4f7cbb4a144c42bd"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\specifications\\UIUX\\stitch_portgate_r1_dashboard_design\\portfolio_dashboard_mobile_view\\code.html": {
+    "mtime": 1786586594.0,
+    "ast_hash": "3adf006f78033162b6616083af8cab1b",
+    "semantic_hash": "3adf006f78033162b6616083af8cab1b"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\specifications\\UIUX\\stitch_portgate_r1_dashboard_design\\portgate_r1\\DESIGN.md": {
+    "mtime": 1786586594.0,
+    "ast_hash": "418724d1a39d51299bb1c598372ab18e",
+    "semantic_hash": "418724d1a39d51299bb1c598372ab18e"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\specifications\\UIUX\\stitch_portgate_r1_dashboard_design\\security_detail_modal_fifo_view\\code.html": {
+    "mtime": 1786586594.0,
+    "ast_hash": "1f5d3ee6db17a10f456e38ac9d4de7e3",
+    "semantic_hash": "1f5d3ee6db17a10f456e38ac9d4de7e3"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\specifications\\UIUX\\stitch_portgate_r1_dashboard_design\\session_expiry_warning_modal\\code.html": {
+    "mtime": 1786586594.0,
+    "ast_hash": "480f5004335bb79bd9196e49caa2341a",
+    "semantic_hash": "480f5004335bb79bd9196e49caa2341a"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\specifications\\UIUX\\stitch_portgate_r1_dashboard_design\\login_session_expired_state\\screen.png": {
+    "mtime": 1786586594.0,
+    "ast_hash": "a0137adef187a5598372746307d3b780",
+    "semantic_hash": "a0137adef187a5598372746307d3b780"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\specifications\\UIUX\\stitch_portgate_r1_dashboard_design\\portfolio_dashboard_desktop\\screen.png": {
+    "mtime": 1786586594.0,
+    "ast_hash": "7203e50326cc3ca7bcb0a99fea64f6dd",
+    "semantic_hash": "7203e50326cc3ca7bcb0a99fea64f6dd"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\specifications\\UIUX\\stitch_portgate_r1_dashboard_design\\portfolio_dashboard_mobile_view\\screen.png": {
+    "mtime": 1786586594.0,
+    "ast_hash": "8605917bc5b1d38cefdf7d41d3d653ef",
+    "semantic_hash": "8605917bc5b1d38cefdf7d41d3d653ef"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\specifications\\UIUX\\stitch_portgate_r1_dashboard_design\\security_detail_modal_fifo_view\\screen.png": {
+    "mtime": 1786586594.0,
+    "ast_hash": "d80e8702393c206edce7f8142998e89e",
+    "semantic_hash": "d80e8702393c206edce7f8142998e89e"
+  },
+  "C:\\000 - PROMPT ENGINEERING\\Materials\\demonstrations\\casestudy\\specifications\\UIUX\\stitch_portgate_r1_dashboard_design\\session_expiry_warning_modal\\screen.png": {
+    "mtime": 1786586594.0,
+    "ast_hash": "87beddeb8ddf5b4817028bc100fc336c",
+    "semantic_hash": "87beddeb8ddf5b4817028bc100fc336c"
+  }
+}

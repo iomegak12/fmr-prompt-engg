@@ -58,8 +58,17 @@ $RECYCLE.BIN/
 credentials.json
 secrets/
 
-# Synthetic data drops used in demos (regenerable, sometimes large)
+# Synthetic data drops used in demos (regenerable, sometimes large).
+# Every one of these is reproducible from `npm run gen:data` with a given
+# --seed, so committing them would only invite a stale fixture to be trusted.
 data/generated/
+data/inbound/*
+data/archive/*
+data/reject/*
+data/fixtures/
+!data/inbound/.gitkeep
+!data/archive/.gitkeep
+!data/reject/.gitkeep
 *.csv.gz
 *.parquet
 

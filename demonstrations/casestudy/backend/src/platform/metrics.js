@@ -63,42 +63,17 @@ export const contractViolations = new client.Counter({
   registers: [registry],
 });
 
-// --- Batch metrics. Written by the batch process, read by the same dashboard.
-export const batchRunDuration = new client.Histogram({
-  name: 'batch_run_duration_seconds',
-  help: 'End-to-end duration of a batch run',
-  labelNames: /** @type {const} */ (['status']),
-  buckets: [1, 5, 15, 30, 60, 120, 300, 600],
-  registers: [registry],
-});
-
-export const batchStageDuration = new client.Histogram({
-  name: 'batch_stage_duration_seconds',
-  help: 'Duration of an individual batch stage (LLD 23.1)',
-  labelNames: /** @type {const} */ (['stage']),
-  buckets: [0.1, 0.5, 1, 5, 15, 30, 60, 120],
-  registers: [registry],
-});
-
-export const batchRowsWritten = new client.Counter({
-  name: 'batch_rows_written_total',
-  help: 'Rows written by the batch, by target table',
-  labelNames: /** @type {const} */ (['table']),
-  registers: [registry],
-});
-
-export const batchLastRunTimestamp = new client.Gauge({
-  name: 'batch_last_run_timestamp_seconds',
-  help: 'Unix timestamp of the last completed batch run, by status',
-  labelNames: /** @type {const} */ (['status']),
-  registers: [registry],
-});
-
-export const dataFreshness = new client.Gauge({
-  name: 'portgate_data_freshness',
-  help: 'Published data freshness: 1 = CURRENT, 0 = STALE',
-  registers: [registry],
-});
+// --- Batch metrics ---------------------------------------------------------
+//
+// Deliberately NOT declared here. The batch is a one-shot process (decision
+// D-06) that has exited long before Prometheus scrapes, so a gauge set inside
+// it is written to a registry nobody ever reads — which is precisely what these
+// series used to be: declared, never populated, and silently blanking every
+// panel and alert built on them.
+//
+// They live in `platform/batch-metrics.js` instead, collected from the database
+// at scrape time by this long-lived process. See the note at the top of that
+// file for why that beats a Pushgateway here.
 
 /**
  * Resolve a low-cardinality route label.

@@ -1,0 +1,14 @@
+{
+  "name": "fmr-plugin-v2",
+  "version": "0.1.0",
+  "description": "Node.js/Express code-quality and security review. Runs a 26-item quality checklist and a 68-item OWASP-aligned Express vulnerability audit on demand or advisorily on every commit, and files MEDIUM/HIGH findings as tickets on an FMR Developer Ticket Management MCP server.",
+  "author": {
+    "name": "iomegak12",
+    "email": "jd.ramkumar@gmail.com"
+  },
+  "homepage": "https://github.com/iomegak12/fmr-plugin-v2",
+  "repository": "https://github.com/iomegak12/fmr-plugin-v2",
+  "license": "MIT",
+  "keywords": ["nodejs", "express", "code-review", "security", "owasp", "mcp", "ticketing"],
+  "category": "security"
+}

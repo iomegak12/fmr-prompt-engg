@@ -111,10 +111,9 @@ export function contractErrorHandler() {
 
     if (!isValidatorError) return next(err);
 
-    const violations = err.errors.map(
-      /** @param {{ path?: string, message?: string }} e */
-      (e) => ({ path: e.path, message: e.message }),
-    );
+    const violations = err.errors
+      .map(/** @param {{ path?: string, message?: string }} e */ (e) => `${e.path}: ${e.message}`)
+      .join('; ');
 
     // A 500 from the validator means the RESPONSE was invalid — our defect, not
     // the caller's. It is deliberately not downgraded to a 400.
@@ -132,11 +131,9 @@ export function contractErrorHandler() {
       return next(new NotFoundError(`No operation is declared for this path in the API contract`));
     }
 
-    return next(
-      new ValidationError(err.message ?? 'Request does not satisfy the API contract', {
-        violations,
-      }),
-    );
+    // The violation list goes into `detail`, not into an extension member:
+    // Problem declares additionalProperties: false.
+    return next(new ValidationError(violations || err.message || 'Request does not satisfy the API contract'));
   };
 }
 

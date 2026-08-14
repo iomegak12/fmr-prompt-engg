@@ -32,6 +32,12 @@ import helmet from 'helmet';
 import config from '../shared/config/index.js';
 import { createHealthRouter } from '../platform/health.js';
 import { createMetricsRouter, metricsMiddleware, rateLimitRejections } from '../platform/metrics.js';
+// Imported for its side effect: it registers the gauges that read batch state
+// from the database on every scrape. Only the SERVING process imports it — the
+// batch container exits before any scrape could reach it, which is the whole
+// reason those metrics are collected here rather than pushed from there. The
+// import itself touches no connection; `collect()` does, at scrape time.
+import '../platform/batch-metrics.js';
 import { createDocsRouter } from '../platform/openapi.js';
 import { createRateLimiter } from '../platform/rate-limit.js';
 import { createContractValidator, contractErrorHandler } from '../platform/contract.js';
@@ -41,6 +47,10 @@ import {
   notFoundHandler,
   errorHandler,
 } from '../shared/http/middleware.js';
+import { createSessionMiddleware } from '../modules/bff/session.js';
+import { createAuthRouter } from '../modules/bff/auth.js';
+import { createBorRouter } from '../modules/bor/routes.js';
+import { createBffRouter } from '../modules/bff/routes.js';
 
 /**
  * Security headers.
@@ -118,7 +128,18 @@ export function createApp() {
 
   for (const mw of createContractValidator()) app.use(mw);
 
-  // Phase 8 mounts the session, auth and business routers here.
+  // --- Session and business routes -----------------------------------------
+  // Mounted AFTER the contract validator so a malformed login body is rejected
+  // by the contract before it ever reaches a password comparison.
+  app.use(createSessionMiddleware());
+
+  // Auth first: it owns the only two state-mutating endpoints and the only
+  // unauthenticated one.
+  app.use(config.service.basePath, createAuthRouter());
+  // The BFF aggregate and the CSV export.
+  app.use(config.service.basePath, createBffRouter());
+  // Generic Book-of-Record resources.
+  app.use(config.service.basePath, createBorRouter());
 
   app.use(notFoundHandler());
   app.use(contractErrorHandler());

@@ -82,9 +82,13 @@ export const envSchema = Joi.object({
   VALIDATE_RESPONSES: Joi.boolean().default(true),
 
   // --- Batch ---------------------------------------------------------------
-  INBOUND_DIR: Joi.string().default('./data/inbound'),
-  ARCHIVE_DIR: Joi.string().default('./data/archive'),
-  REJECT_DIR: Joi.string().default('./data/reject'),
+  // Relative paths resolve against the back-end package root. `../data/...`
+  // puts them at the repository root, which is what docker-compose bind-mounts
+  // into the batch container — so a local run and a container run read the same
+  // drop directory rather than two that merely look alike.
+  INBOUND_DIR: Joi.string().default('../data/inbound'),
+  ARCHIVE_DIR: Joi.string().default('../data/archive'),
+  REJECT_DIR: Joi.string().default('../data/reject'),
   SCHEDULER_ENABLED: Joi.boolean().default(false),
   BATCH_CRON: Joi.string().default('0 6 * * *'),
   BATCH_WATCHDOG_CUTOFF: Joi.string()

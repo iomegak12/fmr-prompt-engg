@@ -1,0 +1,45 @@
+{
+  "description": "Advisory Node/Express review on commit. Never blocks. Captures the staged diff before the commit, then re-enters the session afterwards so the review skills can file MEDIUM/HIGH findings as FMR tickets.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/fmr-capture-diff.sh\"",
+            "if": "Bash(git commit:*)",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/fmr-commit-review.sh\"",
+            "if": "Bash(git commit:*)",
+            "asyncRewake": true,
+            "rewakeMessage": "FMR advisory review of the commit just made. Run the fmr-code-review and fmr-security-review skills over exactly the files listed below, then hand the merged findings to the fmr-ticketing skill so MEDIUM and HIGH ones are filed. The commit has already succeeded — do not revert it, do not amend it, and do not edit any files unless the user asks. Report the findings and the tickets, then return to whatever the user was doing.",
+            "rewakeSummary": "FMR commit review",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/fmr-commit-review.sh\" --probe",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

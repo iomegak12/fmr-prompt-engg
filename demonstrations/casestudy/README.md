@@ -28,8 +28,16 @@ casestudy/
 │   ├── BRD/        Business Requirements Document (R1)
 │   ├── HLD/        High Level Design + Architecture Decision Records
 │   ├── LLD/        Low Level Design
+│   ├── UIUX/       Mock-ups and the design token block
 │   ├── PROMPTS/    Prompts used to generate each artefact
 │   └── SPECS/      Build-ready implementation specifications
+├── backend/        Node.js 20 modular monolith — serve / batch / migrate
+├── frontend/       Angular 17 SPA, served by NGINX
+├── ops/            Prometheus rules, Grafana dashboards, OTLP collector config
+├── data/           inbound / archive / reject drop directories
+├── docker-compose.yml
+├── QUICKSTART.md   numbered commands: clean machine to all tests green
+├── RUNBOOK.md      how to start, load, demonstrate and diagnose it
 ├── CHANGELOG.md
 ├── CODE_OF_CONDUCT.md
 ├── CONTRIBUTING.md
@@ -53,6 +61,7 @@ Retail investors have no consolidated digital view of their equity and ETF holdi
 
 ## Reading Order
 
+0. [QUICKSTART.md](QUICKSTART.md) — if you would rather see it running first; [RUNBOOK.md](RUNBOOK.md) once it is.
 1. `specifications/BRD/` — start here. Note what it deliberately excludes.
 2. `specifications/HLD/` — read Section 2 (drivers) and the ADRs before the diagrams.
 3. `specifications/LLD/` — the contracts and schemas.
@@ -82,7 +91,9 @@ Suggested exercises, in increasing difficulty:
 - **Deployment:** on-premise, single data centre, India
 - **Not production-ready:** no HA, no DR, relaxed authentication, no data-protection controls. These are gated, not forgotten — see BRD Section 15 and HLD Section 15.
 
-This repository contains **documentation and specifications**. It is not a deployable system.
+This repository contains the specification chain **and a working implementation built from it** — a Node.js modular monolith, an Angular SPA and a Docker Compose stack. See [RUNBOOK.md](RUNBOOK.md) to start it.
+
+The implementation exists to close the loop on the teaching point: an artefact chain is only as good as what can actually be built from it, and several of the defects found during the build trace back to ambiguities in the documents above. Those are recorded in [CHANGELOG.md](CHANGELOG.md).
 
 ---
 

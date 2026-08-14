@@ -1,0 +1,266 @@
+// ---------------------------------------------------------------------------
+// Global stylesheet.
+//
+// Order matters: the PrimeNG theme lands first, then our tokens, then the
+// overrides that bend PrimeNG towards the PortGate design language. Reversing
+// the first two would let the vendor theme win every colour.
+// ---------------------------------------------------------------------------
+
+// Inter is SELF-HOSTED, not linked from Google Fonts. The target is an
+// on-premise data centre with no assumption of outbound internet access; a
+// CDN link would fail silently there and every screen would fall back to a
+// system font, quietly discarding the tabular figures the numeric columns rely
+// on to line up.
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+
+@import 'primeng/resources/themes/lara-light-teal/theme.css';
+@import 'primeng/resources/primeng.min.css';
+@import 'primeicons/primeicons.css';
+
+@import './styles/tokens';
+
+// --- Reset and base --------------------------------------------------------
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--pg-font);
+  font-size: var(--pg-body-sm-size);
+  line-height: var(--pg-body-sm-line);
+  background: var(--pg-canvas);
+  color: var(--pg-on-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// --- Typography scale ------------------------------------------------------
+
+.pg-display {
+  font-size: var(--pg-display-size);
+  line-height: var(--pg-display-line);
+  letter-spacing: var(--pg-display-track);
+  font-weight: 600;
+
+  @media (max-width: 767px) {
+    font-size: var(--pg-display-size-mobile);
+    line-height: var(--pg-display-line-mobile);
+  }
+}
+
+.pg-headline {
+  font-size: var(--pg-headline-size);
+  line-height: var(--pg-headline-line);
+  font-weight: 600;
+  margin: 0;
+}
+
+.pg-body-lg {
+  font-size: var(--pg-body-lg-size);
+  line-height: var(--pg-body-lg-line);
+}
+
+.pg-body {
+  font-size: var(--pg-body-sm-size);
+  line-height: var(--pg-body-sm-line);
+}
+
+.pg-label {
+  font-size: var(--pg-label-size);
+  line-height: var(--pg-label-line);
+  letter-spacing: var(--pg-label-track);
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--pg-on-surface-variant);
+}
+
+// --- Surfaces --------------------------------------------------------------
+
+.pg-card {
+  background: var(--pg-surface);
+  border: 1px solid var(--pg-hairline);
+  border-radius: var(--pg-radius-lg);
+  box-shadow: var(--pg-shadow);
+}
+
+// --- Semantic value colouring ----------------------------------------------
+// Colour is never the only carrier. `signedValue` always emits a sign and an
+// arrow alongside these classes (LLD 33.5), because the same figures are
+// exported to CSV where colour does not exist at all.
+
+.pg-gain {
+  color: var(--pg-gain);
+}
+
+.pg-loss {
+  color: var(--pg-loss);
+}
+
+.pg-muted {
+  color: var(--pg-on-surface-variant);
+}
+
+.pg-unavailable {
+  color: var(--pg-outline);
+  font-style: italic;
+}
+
+// Right-aligned numeric columns use tabular figures so digits line up down the
+// column and a 7-figure value does not visually outrank a 6-figure one.
+.pg-numeric {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+// --- Focus visibility (LLD 33.5) -------------------------------------------
+
+:focus-visible {
+  outline: 2px solid var(--pg-primary);
+  outline-offset: 2px;
+  border-radius: var(--pg-radius-sm);
+}
+
+// --- Screen-reader-only ----------------------------------------------------
+// Charts render to canvas, which is opaque to assistive technology. LLD 33.5
+// requires a text alternative, so every chart ships a visually-hidden table
+// carrying the same numbers.
+
+.pg-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// --- Buttons ---------------------------------------------------------------
+
+.pg-btn {
+  font-family: var(--pg-font);
+  font-size: var(--pg-body-sm-size);
+  font-weight: 500;
+  border-radius: var(--pg-radius);
+  padding: 10px 20px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.pg-btn-primary {
+  background: var(--pg-primary);
+  color: var(--pg-on-primary);
+  border: 1px solid var(--pg-primary);
+
+  &:hover:not(:disabled) {
+    background: var(--pg-surface-tint);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.pg-btn-secondary {
+  background: transparent;
+  color: var(--pg-primary);
+  border: 1px solid var(--pg-hairline);
+
+  &:hover:not(:disabled) {
+    background: var(--pg-surface-container-low);
+  }
+}
+
+// --- PrimeNG overrides -----------------------------------------------------
+// The vendor theme is kept for behaviour (focus management, scroll regions,
+// overlay stacking) and re-skinned rather than replaced, so a PrimeNG upgrade
+// changes appearance in one place instead of across every component.
+
+.p-component {
+  font-family: var(--pg-font);
+  font-size: var(--pg-body-sm-size);
+}
+
+.p-datatable {
+  .p-datatable-thead > tr > th {
+    background: var(--pg-surface-container-low);
+    color: var(--pg-on-surface-variant);
+    font-size: var(--pg-label-size);
+    line-height: var(--pg-label-line);
+    letter-spacing: var(--pg-label-track);
+    font-weight: 600;
+    text-transform: uppercase;
+    border-color: var(--pg-hairline);
+    padding: 12px 16px;
+  }
+
+  .p-datatable-tbody > tr {
+    color: var(--pg-on-surface);
+
+    // The prose asks for a minimum 56px row to hold the low-density feel; the
+    // grid carries two lines per row so 64px is the effective floor.
+    > td {
+      border-color: var(--pg-hairline);
+      padding: 12px 16px;
+      height: 64px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--pg-primary);
+      outline-offset: -2px;
+    }
+  }
+
+  .p-rowgroup-header > td {
+    background: var(--pg-surface-alt);
+    height: auto;
+    padding: 8px 16px;
+  }
+}
+
+.p-dialog {
+  border-radius: var(--pg-radius-lg);
+  box-shadow: var(--pg-shadow-modal);
+  border: 1px solid var(--pg-hairline);
+
+  .p-dialog-header,
+  .p-dialog-footer {
+    background: var(--pg-surface);
+    border-color: var(--pg-hairline);
+  }
+
+  .p-dialog-content {
+    background: var(--pg-canvas);
+    padding: var(--pg-card-padding);
+  }
+}
+
+.p-dialog-mask.p-component-overlay {
+  background: rgba(46, 49, 50, 0.4);
+  backdrop-filter: blur(2px);
+}
+
+.p-inputtext:enabled:focus {
+  box-shadow: 0 0 0 2px rgba(0, 72, 81, 0.2);
+  border-color: var(--pg-primary);
+}

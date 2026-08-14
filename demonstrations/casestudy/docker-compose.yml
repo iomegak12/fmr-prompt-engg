@@ -113,6 +113,11 @@ services:
       SERVICE_DESCRIPTION: PortGate Customer Portfolio Holdings Dashboard - Serving API
       SERVICE_PORT: "8787"
       SESSION_SECRET: ${SESSION_SECRET:-local-dev-only-not-a-real-secret-0123456789abcdef}
+      # The server is the sole authority on session validity (LLD 13.3). The SPA
+      # reads this back as `idleTimeoutSeconds` and positions its warning modal
+      # against it rather than hardcoding five minutes — so lowering it here is
+      # all it takes to rehearse the expiry flow.
+      SESSION_IDLE_MINUTES: ${SESSION_IDLE_MINUTES:-5}
       # Plain HTTP inside the Compose network; NGINX terminates TLS in UAT.
       SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false}
       VALIDATE_REQUESTS: "true"
@@ -193,6 +198,41 @@ services:
         condition: service_healthy
       migrate:
         condition: service_completed_successfully
+    networks: [portgate-net]
+    logging: *default-logging
+
+  # ---------------------------------------------------------------------------
+  # Angular SPA behind NGINX.
+  #
+  # NGINX reverse-proxies /api to backend:8787, so the browser sees ONE origin.
+  # That is what lets the session cookie stay SameSite=Strict and keeps CORS out
+  # of the system entirely (LLD 30.4). Publishing the backend port as well is a
+  # development convenience for curl and Swagger UI, not the path the SPA uses.
+  #
+  # `depends_on` is start-order only, deliberately without a condition: NGINX
+  # must come up and serve the login page even when the backend is down, so the
+  # customer sees a clear API error instead of a connection refused from the
+  # browser.
+  # ---------------------------------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: portgate/frontend:${IMAGE_TAG:-local}
+    container_name: portgate-frontend
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Asia/Kolkata}
+      # Consumed by docker-entrypoint.sh, which writes assets/config.json before
+      # NGINX starts (decision D-04). One image, any environment.
+      API_BASE_URL: ${API_BASE_URL:-/api/v1}
+      ENVIRONMENT_LABEL: ${SERVICE_ENV:-development}
+      SERVICE_NAME: ${FRONTEND_SERVICE_NAME:-PortGate R1}
+      IDLE_WARNING_SECONDS: ${IDLE_WARNING_SECONDS:-30}
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      - backend
     networks: [portgate-net]
     logging: *default-logging
 

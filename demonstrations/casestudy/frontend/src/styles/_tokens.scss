@@ -1,0 +1,132 @@
+// ---------------------------------------------------------------------------
+// PortGate R1 design tokens.
+//
+// SOURCE OF TRUTH: the YAML front-matter block of
+// specifications/UIUX/stitch_portgate_r1_dashboard_design/portgate_r1/DESIGN.md
+//
+// DESIGN.md carries a machine-readable token block AND a prose section, and the
+// two disagree on several colours. The token block is treated as authoritative
+// (it is the artefact a tool can consume), with THREE documented exceptions
+// where following it literally would break something the prose or the LLD
+// requires. Each is marked DEVIATION below and reported back to the design team.
+// ---------------------------------------------------------------------------
+
+:root {
+  // --- Brand ---------------------------------------------------------------
+  --pg-primary: #004851;
+  --pg-on-primary: #ffffff;
+  --pg-primary-container: #15616b;
+  --pg-on-primary-container: #97dae5;
+  --pg-inverse-primary: #8fd1dc;
+  --pg-surface-tint: #1f6771;
+
+  --pg-secondary: #b12b31; // the crimson accent
+  --pg-on-secondary: #ffffff;
+
+  // --- Surfaces ------------------------------------------------------------
+  // DEVIATION 1 — canvas.
+  // The token block sets `surface` and `background` to the SAME value
+  // (#f8fafa), which would render every card invisible against the page. The
+  // prose is explicit that "white surfaces sit atop the #F2F6F9 canvas", and
+  // every mock-up sets `body { background-color: #F2F6F9 }`. Tonal layering is
+  // the stated elevation strategy, so the canvas takes the prose value and
+  // cards take pure white.
+  --pg-canvas: #f2f6f9;
+  --pg-surface: #ffffff;
+  --pg-surface-alt: #f8fafa; // the token-block `surface`, used for hover rows
+  --pg-surface-container-low: #f2f4f4;
+  --pg-surface-container: #eceeef;
+  --pg-surface-container-high: #e6e8e9;
+  --pg-surface-variant: #e1e3e3;
+
+  --pg-on-surface: #191c1d;
+  --pg-on-surface-variant: #3f484a;
+  --pg-inverse-surface: #2e3132;
+
+  --pg-outline: #6f797a;
+  --pg-outline-variant: #bfc8ca;
+
+  // DEVIATION 2 — hairline border.
+  // No token exists for the 1px hairline the prose and every mock-up specify.
+  // Taken from the mock-ups.
+  --pg-hairline: #e4ebf1;
+
+  // --- Semantics -----------------------------------------------------------
+  --pg-error: #ba1a1a;
+  --pg-error-container: #ffdad6;
+  --pg-on-error-container: #93000a;
+
+  // DEVIATION 3 — gain and stale colours fail WCAG 2.1 AA.
+  // LLD 33.5 mandates AA for all data-bearing colour. Measured against white:
+  //   mock-up gain   #0F9D58 -> 3.51:1   FAIL  (replaced with #0b7a45, 5.41:1)
+  //   mock-up amber  #F57F17 on #FFF8E1 -> 2.46:1 FAIL (replaced, 6.71:1)
+  // The loss colour needed no change: #b12b31 on white is 6.44:1.
+  --pg-gain: #0b7a45;
+  --pg-loss: #b12b31;
+
+  --pg-warn-surface: #fff8e1;
+  --pg-warn-border: #e0b64a;
+  --pg-warn-on-surface: #7a4f01;
+
+  // --- Typography ----------------------------------------------------------
+  --pg-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --pg-display-size: 32px;
+  --pg-display-line: 40px;
+  --pg-display-track: -0.02em;
+  --pg-display-size-mobile: 24px;
+  --pg-display-line-mobile: 32px;
+
+  --pg-headline-size: 20px;
+  --pg-headline-line: 28px;
+
+  --pg-body-lg-size: 16px;
+  --pg-body-lg-line: 24px;
+
+  // 14px is the stated accessibility floor for body text.
+  --pg-body-sm-size: 14px;
+  --pg-body-sm-line: 20px;
+
+  --pg-label-size: 12px;
+  --pg-label-line: 16px;
+  --pg-label-track: 0.02em;
+
+  // --- Shape ---------------------------------------------------------------
+  --pg-radius-sm: 0.25rem;
+  --pg-radius: 0.5rem; // buttons and inputs
+  --pg-radius-md: 0.75rem;
+  --pg-radius-lg: 10px; // cards and modals, per the prose
+  --pg-radius-full: 9999px;
+
+  // --- Spacing (8px grid) --------------------------------------------------
+  --pg-base: 8px;
+  --pg-card-padding: 24px;
+  --pg-gutter: 24px;
+  --pg-margin-mobile: 16px;
+  --pg-margin-desktop: 40px;
+
+  // --- Elevation -----------------------------------------------------------
+  // A single soft shadow, tinted with the primary so cards read as part of the
+  // brand surface rather than floating grey boxes.
+  --pg-shadow: 0 4px 12px rgba(21, 97, 107, 0.04);
+  --pg-shadow-modal: 0 12px 32px rgba(21, 97, 107, 0.18);
+
+  // --- Layout --------------------------------------------------------------
+  --pg-rail-collapsed: 80px;
+  --pg-rail-expanded: 200px;
+  --pg-topbar-height: 72px;
+
+  // --- Chart palette -------------------------------------------------------
+  // Ordered so the first slices are the brand teals and later ones stay
+  // distinguishable in greyscale. `Unclassified` is forced to the last entry by
+  // the chart components rather than taking its positional colour.
+  --pg-chart-1: #004851;
+  --pg-chart-2: #15616b;
+  --pg-chart-3: #1f6771;
+  --pg-chart-4: #4f9aa5;
+  --pg-chart-5: #8fd1dc;
+  --pg-chart-6: #b12b31;
+  --pg-chart-7: #7e4c25;
+  --pg-chart-8: #623510;
+  --pg-chart-unclassified: #9aa5a7;
+}

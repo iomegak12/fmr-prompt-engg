@@ -15,6 +15,26 @@ import { currentTraceId } from '../telemetry/index.js';
 export const REQUEST_ID_HEADER = 'x-request-id';
 
 /**
+ * Render an OpenTelemetry trace id in canonical UUID form.
+ *
+ * Both are 128-bit values, but OTel emits 32 unhyphenated hex characters while
+ * the contract declares `traceId` as `format: uuid`. Hyphenating preserves the
+ * correlation to the span exactly — the same bits — while satisfying the
+ * contract. Returning the raw form would be a response-validation failure the
+ * moment format assertion is switched on.
+ *
+ * @param {string | undefined} traceId
+ * @returns {string | undefined}
+ */
+function asUuid(traceId) {
+  if (!traceId || !/^[0-9a-f]{32}$/i.test(traceId)) return undefined;
+  return (
+    `${traceId.slice(0, 8)}-${traceId.slice(8, 12)}-${traceId.slice(12, 16)}-` +
+    `${traceId.slice(16, 20)}-${traceId.slice(20)}`
+  );
+}
+
+/**
  * Attach a correlation id to every request and echo it back. An id supplied by
  * NGINX or the SPA is honoured so a single trace spans the whole hop chain;
  * otherwise one is minted here.
@@ -28,8 +48,7 @@ export function requestId() {
     // makes a log line and its span searchable by the same value. Only when
     // tracing is off is an id minted here.
     const incoming = req.get(REQUEST_ID_HEADER);
-    const id =
-      incoming && incoming.length <= 64 ? incoming : (currentTraceId() ?? randomUUID());
+    const id = incoming && incoming.length <= 64 ? incoming : (asUuid(currentTraceId()) ?? randomUUID());
     // @ts-expect-error augmenting the request is the documented Express pattern
     req.id = id;
     res.setHeader(REQUEST_ID_HEADER, id);
@@ -98,7 +117,7 @@ export function errorHandler() {
   return (err, req, res, _next) => {
     // @ts-expect-error see requestId()
     const traceId = req.id;
-    const { status, body } = toProblem(err, {
+    const { status, body, retryAfterSeconds } = toProblem(err, {
       instance: req.originalUrl,
       traceId,
       exposeInternal,
@@ -110,7 +129,7 @@ export function errorHandler() {
       logger.error({ requestId: traceId, path: req.originalUrl, status, err }, 'unhandled error');
     } else {
       logger.warn(
-        { requestId: traceId, path: req.originalUrl, status, code: body.code, detail: body.detail },
+        { requestId: traceId, path: req.originalUrl, status, errorCode: body.errorCode, detail: body.detail },
         'request error',
       );
     }
@@ -121,9 +140,11 @@ export function errorHandler() {
       return;
     }
 
-    // `retryAfterSeconds` is a problem member; the header is what clients obey.
-    if (status === 429 && typeof body.retryAfterSeconds === 'number') {
-      res.setHeader('Retry-After', String(body.retryAfterSeconds));
+    // Carried as a HEADER, never as a body member: the contract declares
+    // `additionalProperties: false` on Problem, so an extra field would fail
+    // response validation — and the header is what clients actually obey.
+    if (retryAfterSeconds !== undefined) {
+      res.setHeader('Retry-After', String(retryAfterSeconds));
     }
 
     res.status(status).type('application/problem+json').json(body);
